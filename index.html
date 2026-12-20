@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Advance Pain Care</title>
+<meta name="claude:search" content="Home page mock-up for an interventional pain management clinic. Navy and white medical practice design with serif headlines, a full photo hero, physician profile, treatments grid, an interactive where-does-it-hurt body map, training timeline, gallery, patient stories, insurance strip, articles and an appointment request form. Similar to a spine and pain specialist or doctor's practice website.">
+<meta name="description" content="Advance Pain Care treats neck, back, joint and nerve pain at the source with minimally invasive, image-guided care. Request an appointment online.">
+<meta name="color-scheme" content="light">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--navy:#0f2742;--navy2:#16365a;--ink:#0f2742;--text:#4a5a70;--mute:#7a889b;
+--sky:#3d7fc4;--skyl:#9cc3ea;--ice:#eef3f9;--line:#dde5ef;--white:#fff;
+--serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:#f7f9fc;color:var(--text);font:16px/1.65 var(--sans);overflow-x:clip}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--serif);font-weight:400;color:var(--ink);margin:0;line-height:1.08;letter-spacing:-.015em}
+h1{font-size:clamp(42px,5vw,68px)}
+h2{font-size:clamp(34px,3.8vw,54px)}
+h3{font-size:24px}
+h1 i,h2 i{font-style:italic;color:var(--sky)}
+p{margin:0}
+::selection{background:var(--sky);color:#fff}
+:focus-visible{outline:2px solid var(--sky);outline-offset:3px}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(4vw,16px)}
+.sec{padding-block:clamp(72px,9vw,128px)}
+.ey{display:flex;align-items:center;gap:12px;font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin-bottom:20px}
+.ey::before{content:"";width:28px;height:1px;background:currentColor}
+.ey.c{justify-content:center}
+.lead{font-size:18px;max-width:36em;margin-top:20px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;font:600 15px/1 var(--sans);text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .18s ease-out,color .18s ease-out,border-color .18s ease-out}
+.btn.n{background:var(--navy);color:#fff}.btn.n:hover{background:var(--sky)}
+.btn.w{background:#fff;color:var(--navy)}.btn.w:hover{background:var(--ice)}
+.btn.o{border-color:var(--line);color:var(--navy);background:#fff}.btn.o:hover{border-color:var(--navy)}
+.btn.ow{border-color:rgba(255,255,255,.45);color:#fff}.btn.ow:hover{background:rgba(255,255,255,.1)}
+.more{font-weight:600;font-size:14px;text-decoration:none;color:var(--navy);display:inline-flex;gap:8px;align-items:center}
+.more::after{content:"";width:16px;height:1px;background:currentColor;transition:width .18s ease-out}
+.more:hover::after{width:26px}
+.dark{background:var(--navy);color:rgba(255,255,255,.72)}
+.dark h2,.dark h3{color:#fff}
+.dark .ey{color:var(--skyl)}
+.dark .more{color:#fff}
+.bone{background:var(--ice)}
+.note{font-size:12.5px;color:var(--mute);margin-top:14px}
+
+/* header */
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .25s ease-out,box-shadow .25s ease-out}
+.top .wrap{display:flex;align-items:center;gap:28px;height:84px}
+.top:is(.s,.m,:has(.dd.open),:has(.dd:focus-within)){background:rgba(255,255,255,.96);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto;color:#fff}
+.top:is(.s,.m,:has(.dd.open),:has(.dd:focus-within)) .logo{color:var(--navy)}
+.logo b{display:block;font:500 22px/1 var(--serif);letter-spacing:-.01em}
+.logo small{display:block;font:600 10.5px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;opacity:.75;margin-top:5px}
+.nav{display:flex;gap:28px;font-size:14.5px;font-weight:500;color:rgba(255,255,255,.88)}
+.top:is(.s,.m,:has(.dd.open),:has(.dd:focus-within)) .nav{color:var(--navy)}
+.nav>a,.dd>button{text-decoration:none;padding:8px 0;white-space:nowrap;font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.dd>button{display:inline-flex;align-items:center;gap:6px}
+.dd>button::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-2px) rotate(45deg);opacity:.7;transition:transform .18s ease-out}
+.dd{position:relative}
+.panel{position:absolute;background:#fff;color:var(--navy);opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s ease-out,transform .18s ease-out,visibility .18s;box-shadow:0 30px 60px -30px rgba(15,39,66,.35)}
+.panel.small{top:100%;left:-20px;min-width:230px;padding:12px 0;border-radius:8px;border:1px solid var(--line);margin-top:10px}
+.panel.small a{display:block;padding:10px 22px;font-size:14.5px;text-decoration:none}
+.panel.small a:hover{background:var(--ice);color:var(--sky)}
+.panel.mega{position:fixed;left:0;right:0;top:84px;border-top:1px solid var(--line)}
+.panel.mega .wrap{height:auto;align-items:start;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.3fr);gap:32px;padding-block:36px 40px}
+.panel h5{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sky);margin:0 0 14px}
+.panel.mega a{display:block;padding:7px 0;font-size:14.5px;text-decoration:none;color:var(--navy)}
+.panel.mega a:hover{color:var(--sky)}
+.feat{position:relative;border-radius:8px;overflow:hidden;min-height:200px;padding:0!important;color:#fff!important}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(15,39,66,.9),rgba(15,39,66,.1))}
+.feat span,.feat b{position:absolute;left:20px;right:20px;z-index:1}
+.feat span{bottom:52px;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--skyl)}
+.feat b{bottom:20px;font:400 22px/1.2 var(--serif)}
+@media(min-width:1181px){.dd:hover>.panel,.dd:focus-within>.panel,.dd.open>.panel{opacity:1;visibility:visible;transform:none}.dd:hover>button::after,.dd.open>button::after{transform:translateY(1px) rotate(-135deg)}}
+.top .btn,.logo small{white-space:nowrap}
+.nav a:hover{color:var(--skyl)}.top:is(.s,.m,:has(.dd.open),:has(.dd:focus-within)) .nav a:hover{color:var(--sky)}
+.top .btn{min-height:44px;padding:0 20px;font-size:14px}
+.top:not(.s) .btn.n{background:#fff;color:var(--navy)}
+.burger{display:none;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:none;color:#fff;cursor:pointer}
+.top:is(.s,.m,:has(.dd.open),:has(.dd:focus-within)) .burger{border-color:var(--line);color:var(--navy)}
+@media(max-width:1180px){.top:has(.nav.open){backdrop-filter:none;background:#fff}.nav{display:none}.nav.open{display:flex;flex-direction:column;position:fixed;top:84px;left:0;right:0;height:calc(100dvh - 84px);overflow-y:auto;background:#fff;color:var(--navy);padding:8px max(4vw,16px) 32px;gap:0}.nav.open>a,.nav.open .dd>button{width:100%;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}.panel,.panel.mega,.panel.small{position:static;opacity:1;visibility:visible;transform:none;box-shadow:none;border:0;margin:0;display:none;min-width:0;padding:4px 0 12px}.dd.open>.panel{display:block}.dd.open>button::after{transform:rotate(-135deg)}.panel.mega .wrap{display:block;padding:0}.panel.mega .wrap>div{padding:10px 0}.panel.small a{padding:10px 0 10px 14px}.panel.mega a{padding:6px 0 6px 14px}.panel h5{margin:6px 0 8px}.feat{display:none!important}.burger{display:grid;place-items:center}.top .btn{display:none}}
+
+/* side dots */
+.dots{position:fixed;left:22px;top:50%;transform:translateY(-50%);z-index:40;display:flex;flex-direction:column;gap:14px}
+.dots a{width:7px;height:7px;border-radius:50%;background:var(--mute);opacity:.45;transition:all .2s ease-out}
+.dots a.on{opacity:1;background:var(--sky);transform:scale(1.5)}
+@media(max-width:1300px){.dots{display:none}}
+
+/* hero */
+.hero{position:relative;min-height:min(100svh,920px);display:flex;align-items:flex-end;color:#fff;background:var(--navy);isolation:isolate;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% 30%;transform:scaleX(-1);z-index:-2}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,39,66,.96) 0%,rgba(15,39,66,.82) 38%,rgba(15,39,66,.15) 75%),linear-gradient(0deg,rgba(15,39,66,.7),transparent 40%)}
+.hero .wrap{width:100%;padding-top:150px;padding-bottom:64px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end}
+.hero h1{color:#fff;max-width:11em}
+.hero h1 i{color:var(--skyl)}
+.hero .ey{color:var(--skyl)}
+.hero .lead{color:rgba(255,255,255,.82);max-width:31em}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero .meta{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:48px;padding-top:24px;border-top:1px solid rgba(255,255,255,.18);font-size:14px;color:rgba(255,255,255,.7)}
+.hero .meta b{display:block;font:400 21px/1.2 var(--serif);color:#fff;margin-top:4px}
+.slot{background:#fff;color:var(--text);border-radius:8px;width:340px;box-shadow:0 40px 80px -30px rgba(0,0,0,.55);overflow:hidden}
+.slot .sh{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 22px;border-bottom:1px solid var(--line)}
+.slot .sh b{font:500 19px/1.2 var(--serif);color:var(--navy)}
+.slot .live{display:inline-flex;align-items:center;gap:7px;font:600 11px/1 var(--sans);letter-spacing:.06em;color:#2e7d5b;white-space:nowrap}
+.slot .live::before{content:"";width:7px;height:7px;border-radius:50%;background:#34a173;box-shadow:0 0 0 3px rgba(52,161,115,.18)}
+.slot .sb{padding:18px 22px 20px}
+.slot .lab{font:600 11px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.days{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.days button,.slot .times button{font:inherit;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:6px;transition:background .15s ease-out,border-color .15s ease-out,color .15s ease-out}
+.days button{padding:8px 0;display:grid;gap:2px;text-align:center;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+.days button b{font:500 20px/1 var(--serif);color:var(--navy);letter-spacing:0}
+.slot .times{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:18px}
+.slot .times button{font-size:14px;font-weight:600;min-height:42px}
+.days button:hover,.slot .times button:hover{border-color:var(--navy)}
+.days button[aria-pressed=true],.slot .times button[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.days button[aria-pressed=true] b{color:#fff}
+.slot .btn{width:100%;justify-content:center;border-radius:6px}
+.slot .call{font-size:13px;text-align:center;margin-top:12px}
+.slot .call a{color:var(--navy);font-weight:600;text-decoration:none}
+@media(max-width:980px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.slot{width:100%;max-width:420px}}
+@media(max-width:600px){.hero .wrap{padding-top:120px;padding-bottom:40px}.hero .meta{margin-top:32px;gap:12px 24px}.hero .meta b{font-size:18px}.slot .sb,.slot .sh{padding-inline:18px}}
+
+/* trust strip */
+.trust{background:#fff;border-bottom:1px solid var(--line)}
+.trust .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+.trust .wrap>div{padding:34px 28px;border-left:1px solid var(--line)}
+.trust .wrap>div:first-child{border-left:0;padding-left:0}
+.trust b{display:block;font:400 30px/1 var(--serif);color:var(--navy);margin-bottom:8px}
+.trust p{font-size:14px}
+@media(max-width:900px){.trust .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}.trust .wrap>div{padding:26px 0 26px 24px}.trust .wrap>div:nth-child(odd){border-left:0;padding-left:0;padding-right:20px}.trust .wrap>div:nth-child(n+3){border-top:1px solid var(--line)}.trust b{font-size:26px}}
+@media(max-width:480px){.trust .wrap>div{padding:20px 0 20px 16px}.trust .wrap>div:nth-child(odd){padding-right:12px}.trust b{font-size:22px}.trust p{font-size:13px}}
+
+/* about */
+.about .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(40px,7vw,110px);align-items:center}
+.pic{position:relative}
+.pic img{width:100%;aspect-ratio:4/4.4;max-height:600px;object-fit:cover;object-position:center 12%;border-radius:6px}
+.pic .motto{position:absolute;right:-28px;bottom:40px;background:#fff;padding:22px 26px;border-radius:6px;max-width:270px;box-shadow:0 24px 50px -24px rgba(15,39,66,.35)}
+.pic .motto span{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--sky)}
+.pic .motto p{font:italic 400 20px/1.35 var(--serif);color:var(--navy);margin-top:10px}
+.about h2 small{display:block;font:400 .5em/1.4 var(--sans);color:var(--mute);letter-spacing:0;margin-top:10px}
+.about .body p{margin-top:18px;max-width:38em}
+.mem{list-style:none;padding:0;margin:28px 0 34px;border-top:1px solid var(--line)}
+.mem li{padding:13px 0 13px 34px;border-bottom:1px solid var(--line);position:relative;font-size:15px;color:var(--ink)}
+.mem li::before{content:"";position:absolute;left:0;top:50%;width:18px;height:1px;background:var(--sky)}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+@media(max-width:900px){.about .wrap{grid-template-columns:minmax(0,1fr)}.pic{max-width:520px}.pic img{aspect-ratio:4/3.6}.pic .motto{right:12px;bottom:16px}}
+
+/* body map */
+.map .wrap:not(.cidx){display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.fig{fill:#dbe6f2;stroke:#c3d4e6;stroke-width:1.5}
+.spine{stroke:#a9bfd8;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round;fill:none}
+.spot{cursor:pointer;outline:none}
+.spot .d{fill:var(--sky);stroke:#fff;stroke-width:3;transition:r .16s ease-out}
+.spot .r{fill:var(--sky);opacity:0}
+.spot:hover .d,.spot:focus-visible .d,.spot[aria-pressed=true] .d{r:11}
+.spot[aria-pressed=true] .d{fill:var(--navy)}
+.spot[aria-pressed=true] .r{animation:pulse 2s ease-out infinite}
+@keyframes pulse{from{r:11;opacity:.35}to{r:30;opacity:0}}
+.info{background:#fff;border:1px solid var(--line);border-radius:6px;padding:32px}
+.info h3{font-size:30px}
+.info p{margin:12px 0 20px}
+.info .lab{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:18px 0 10px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
+.tags li{font-size:13.5px;padding:7px 13px;border-radius:999px;background:var(--ice);color:var(--navy)}
+.info .btn{margin-top:26px}
+@media(max-width:980px){.map .wrap:not(.cidx){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.map .wrap:not(.cidx)>div:first-child{grid-column:1/-1}.map svg{max-height:440px}}
+@media(max-width:600px){.map .wrap:not(.cidx){grid-template-columns:minmax(0,1fr)}.map svg{max-width:200px;margin-inline:auto}.info{padding:24px}}
+
+/* treatments */
+.thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
+.thead .lead{color:rgba(255,255,255,.72)}
+.tgrid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.6fr);gap:0;border-top:1px solid rgba(255,255,255,.12)}
+.tpic{position:sticky;top:110px;align-self:start;height:min(560px,70vh)}
+.tpic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:70% center}
+.tpic div{position:absolute;inset:auto 0 0;padding:28px;background:linear-gradient(0deg,rgba(15,39,66,.95),transparent)}
+.tpic span{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--skyl)}
+.tpic p{font:400 24px/1.25 var(--serif);color:#fff;margin-top:8px}
+.tlist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tlist article{padding:36px;border-left:1px solid rgba(255,255,255,.12);border-bottom:1px solid rgba(255,255,255,.12);transition:background .2s ease-out}
+.tlist article:hover{background:var(--navy2)}
+.tlist svg{width:38px;height:38px;margin-bottom:22px}
+.tlist h3{font-size:23px;margin-bottom:10px}
+.tlist p{font-size:14.5px;margin-bottom:18px}
+@media(max-width:980px){.tgrid{grid-template-columns:minmax(0,1fr)}.tpic{position:relative;top:0;height:auto;aspect-ratio:16/9}}
+@media(max-width:600px){.tlist{grid-template-columns:minmax(0,1fr)}.tlist article{border-left:0;padding:22px 0;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px}.tlist svg{margin:2px 0 0;grid-row:span 3}.tlist h3{font-size:21px}.tlist p{margin-bottom:10px}}
+
+/* credentials */
+.cred{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.cred .l{padding:clamp(72px,9vw,120px) clamp(24px,5vw,80px) clamp(72px,9vw,120px) max(4vw,16px);max-width:680px;margin-left:auto;width:100%}
+.cred .r{position:relative;min-height:420px}.cred .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tl{list-style:none;padding:0;margin:44px 0 0;position:relative}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:1px;background:var(--line)}
+.tl li{position:relative;padding:0 0 30px 40px}
+.tl li::before{content:"";position:absolute;left:2px;top:6px;width:11px;height:11px;border-radius:50%;background:#fff;border:2px solid var(--sky)}
+.tl span{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.tl p{font:400 21px/1.3 var(--serif);color:var(--ink);margin-top:8px}
+.boards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:20px}
+.boards div{background:#fff;border-radius:6px;padding:24px;border:1px solid var(--line)}
+.boards span{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.boards p{font:400 19px/1.3 var(--serif);color:var(--ink);margin-top:10px}
+@media(max-width:900px){.cred{grid-template-columns:minmax(0,1fr)}.cred .r{min-height:0}.cred .r img{position:static;aspect-ratio:16/9;height:auto}.cred .l{max-width:none}}
+@media(max-width:480px){.boards{grid-template-columns:minmax(0,1fr)}}
+
+/* why */
+.why .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,7vw,110px)}
+.why .pic2 img{width:100%;max-height:380px;aspect-ratio:16/10;object-fit:cover;border-radius:6px;margin-top:36px}
+.reasons{list-style:none;padding:0;margin:0;display:grid;gap:0;align-content:center}
+.reasons li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:22px;padding:30px 0;border-bottom:1px solid var(--line)}
+.reasons li:first-child{border-top:1px solid var(--line)}
+.reasons .ic{width:56px;height:56px;border-radius:50%;background:var(--ice);display:grid;place-items:center;color:var(--sky)}
+.reasons h3{margin-bottom:8px}
+@media(max-width:900px){.why .wrap{grid-template-columns:minmax(0,1fr)}}
+
+/* band */
+.band{position:relative;isolation:isolate;color:#fff;min-height:620px;display:flex;align-items:flex-end;overflow:hidden}
+.band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.band::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(15,39,66,.94),rgba(15,39,66,.6) 55%,rgba(15,39,66,.35))}
+.band .wrap{width:100%;padding-block:100px 56px}
+.band h2{color:#fff;max-width:13em}
+.band .lead{color:rgba(255,255,255,.8)}
+.band .acts{margin-top:32px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:72px;border-top:1px solid rgba(255,255,255,.2)}
+.stats div{padding:26px 24px 0 0}
+.stats b{display:block;font:400 clamp(36px,4vw,52px)/1 var(--serif);color:var(--skyl)}
+.stats span{display:block;font:600 11.5px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:10px;color:rgba(255,255,255,.75)}
+@media(max-width:700px){.stats{gap:12px;margin-top:44px}.stats div{padding-right:0}.stats b{font-size:28px}.stats span{font-size:10px;letter-spacing:.08em}.band{min-height:0}.band .wrap{padding-block:72px 40px}}
+
+/* team */
+.team .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;max-width:980px;margin:56px auto 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.card img{width:100%;aspect-ratio:3/2;object-fit:cover;object-position:center 20%}
+.card div{padding:28px 30px 30px}
+.card span{display:block;font:600 11px/1.5 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin:8px 0 14px}
+.card p{font-size:15px;margin-bottom:18px}
+.center{text-align:center}
+.center .lead{margin-inline:auto}
+@media(max-width:700px){.team .grid{grid-template-columns:minmax(0,1fr)}}
+
+/* gallery */
+.gal{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:repeat(2,clamp(160px,17vw,240px));gap:12px;margin:56px auto 0;max-width:1240px;padding-inline:max(4vw,16px)}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:6px}
+.gal figure:first-child{grid-row:span 2}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease-out}
+@media(max-width:700px){.gal{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:150px}.gal figure:first-child{grid-column:span 2;grid-row:auto}.gal figure:first-child img{height:220px}}
+.gal figure:hover img{transform:scale(1.04)}
+.gal figcaption{position:absolute;inset:auto 0 0;padding:36px 16px 12px;background:linear-gradient(0deg,rgba(15,39,66,.8),transparent);color:#fff;font:600 11px/1.4 var(--sans);letter-spacing:.12em;text-transform:uppercase}
+
+
+/* testimonials */
+.tq .wrap{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:56px;margin-top:48px}
+.quote{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:48px;align-items:center}
+.quote img{width:100%;aspect-ratio:1/1;max-height:420px;object-fit:cover;border-radius:6px}
+.quote blockquote{margin:0;font:400 clamp(24px,2.4vw,32px)/1.35 var(--serif);color:var(--ink)}
+.quote blockquote::before{content:"\201C";display:block;font-size:72px;line-height:.6;color:var(--sky);margin-bottom:12px}
+.quote cite{display:flex;align-items:center;gap:14px;margin-top:28px;font:600 14px/1.3 var(--sans);font-style:normal;color:var(--ink)}
+.quote cite::before{content:"";width:40px;height:1px;background:var(--sky)}
+.quote cite small{font-weight:400;color:var(--mute);margin-left:6px}
+.who{list-style:none;margin:0;padding:0 0 0 28px;border-left:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;gap:4px}
+.who button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:10px 0;font-size:14.5px;color:var(--mute)}
+.who button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--line);transition:all .2s ease-out}
+.who button[aria-selected=true]{color:var(--ink);font-weight:600}
+.who button[aria-selected=true]::before{background:var(--sky);transform:scale(1.5)}
+.who button:focus-visible{outline:2px solid var(--sky)}
+@media(max-width:900px){.tq .wrap{grid-template-columns:minmax(0,1fr)}.who{border-left:0;padding:0;flex-direction:row;flex-wrap:wrap;gap:4px 20px}.quote{grid-template-columns:minmax(0,1fr);gap:24px}.quote img{display:block;aspect-ratio:16/10;max-height:340px;width:100%;object-fit:cover;object-position:center 25%}.who{margin-top:8px}}
+@media(max-width:560px){.quote img{aspect-ratio:4/3}}
+
+/* insurance */
+.ins{background:#f7f9fc}
+.ins .box{background:#fff;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);overflow:hidden;box-shadow:0 30px 60px -40px rgba(15,39,66,.25)}
+.ins .it{padding:clamp(32px,4.5vw,60px)}
+.ins h2{font-size:clamp(32px,3.2vw,44px)}.ins h2 em{color:var(--sky)}
+.ins .it>p{margin-top:16px;max-width:46ch}
+.chk{list-style:none;padding:0;margin:24px 0 30px;display:grid;gap:12px}
+.chk li{display:flex;gap:12px;align-items:center;color:var(--navy);font-weight:600;font-size:15px}
+.chk li::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d7fc4' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/12px no-repeat}
+.ins .acts{display:flex;gap:12px;flex-wrap:wrap}
+.ins .ip{background:var(--ice);padding:clamp(32px,4.5vw,60px);border-left:1px solid var(--line)}
+.ins .lab{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:18px}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.plans span{background:#fff;border:1px solid var(--line);border-radius:8px;min-height:76px;display:grid;place-items:center;text-align:center;padding:10px;font:500 18px/1.15 var(--serif);color:var(--navy)}
+@media(max-width:900px){.ins .box{grid-template-columns:minmax(0,1fr)}.ins .ip{border-left:0;border-top:1px solid var(--line)}.plans{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:560px){.plans{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* blog */
+#blog h2 em{color:var(--skyl)}#blog .thead h2{max-width:16ch}
+.posts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.post{text-decoration:none;display:flex;flex-direction:column;background:var(--navy2);border:1px solid rgba(255,255,255,.08);border-radius:10px;overflow:hidden;transition:transform .25s ease-out,border-color .25s}
+.post:hover{transform:translateY(-4px);border-color:rgba(156,195,234,.35)}
+.pi{position:relative;overflow:hidden}
+.pi img{width:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .5s ease-out}
+.post:hover .pi img{transform:scale(1.04)}
+.pi em{position:absolute;left:16px;top:16px;font:600 11px/1 var(--sans);letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:var(--navy);background:#fff;padding:7px 10px;border-radius:999px}
+.pc{padding:24px 26px 22px;display:flex;flex-direction:column;flex:1}
+.pc span{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--skyl)}
+.pc h3{font-size:23px;line-height:1.22;margin:12px 0 10px;color:#fff}
+.pc p{font-size:14.5px;color:#b9c7d8}
+.pm{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(255,255,255,.1)}
+.pm small{font-size:13px;color:#8fa3bb}
+.pm i{font-style:normal;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.25);display:grid;place-items:center;color:#fff;transition:background .2s}
+.post:hover .pm i{background:#fff;color:var(--navy)}
+.pc p{margin-bottom:0}
+@media(max-width:980px){.posts{grid-template-columns:repeat(2,minmax(0,1fr))}.post:nth-child(3){display:none}}
+@media(max-width:600px){.posts{grid-template-columns:minmax(0,1fr)}.post:nth-child(3){display:flex}}
+/* contact */
+.contact .wrap:not(.loc){display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(40px,7vw,100px)}
+.offices{list-style:none;padding:0;margin:40px 0 0;border-top:1px solid var(--line)}
+.offices li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;padding:20px 0;border-bottom:1px solid var(--line)}
+.offices .ic{width:44px;height:44px;border-radius:50%;background:var(--ice);display:grid;place-items:center;color:var(--sky)}
+.offices span{display:block;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.offices p{color:var(--ink);font-size:15.5px}
+form{background:#fff;border:1px solid var(--line);border-radius:6px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 28px;align-content:start}
+form .ey{grid-column:1/-1;margin:0}
+form .f{grid-column:1/-1}
+label{display:flex;flex-direction:column;gap:8px;font:600 11.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+input,select,textarea{font:400 16px/1.4 var(--sans);color:var(--ink);background:transparent;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;min-height:46px;width:100%;letter-spacing:0;text-transform:none}
+select{appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%237a889b' stroke-width='1.5'/%3E%3C/svg%3E") no-repeat right center;padding-right:20px}
+textarea{min-height:96px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky)}
+input[aria-invalid=true]{border-color:#c0392b}
+.err{font:500 12.5px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:#c0392b;min-height:1em}
+.fend{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.fend p{font-size:13px;color:var(--mute);max-width:28em}
+.done{grid-column:1/-1;display:none;background:var(--ice);border-radius:6px;padding:18px 20px;color:var(--ink)}
+.done b{font:400 21px/1.2 var(--serif);display:block;margin-bottom:4px}
+@media(max-width:900px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){form{grid-template-columns:minmax(0,1fr)}}
+
+/* conditions index */
+.cidx{margin-top:96px;padding-top:80px;border-top:1px solid var(--line)}
+.chd{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:44px}
+.chd h2 em{color:var(--sky)}.chd .lead{margin:0}
+.cgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.cc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 26px 24px;display:flex;flex-direction:column;transition:transform .25s ease-out,box-shadow .25s ease-out,border-color .25s}
+.cc:hover{transform:translateY(-4px);border-color:transparent;box-shadow:0 30px 50px -30px rgba(15,39,66,.35)}
+.cct{display:flex;justify-content:space-between;align-items:start;margin-bottom:22px}
+.cic{width:56px;height:56px;border-radius:14px;background:var(--ice);color:var(--sky);display:grid;place-items:center;transition:background .25s,color .25s}
+.cc:hover .cic{background:var(--navy);color:#fff}
+.cct b{font:400 32px/1 var(--serif);color:#d3dce7}
+.cc h3{font-size:25px;margin-bottom:6px}
+.cc>p{font-size:14.5px;color:var(--mute);margin-bottom:16px}
+.cc ul{list-style:none;padding:0;margin:0 0 20px}
+.cc li a{display:flex;align-items:center;gap:10px;padding:7px 0;font-size:15px;color:var(--navy);text-decoration:none}
+.cc li a::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--skyl)}
+.cc li a:hover{color:var(--sky)}
+.cc .more{margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px;font-weight:600;color:var(--sky);text-decoration:none}
+@media(max-width:1100px){.cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.chd{grid-template-columns:minmax(0,1fr)}.cidx{margin-top:64px;padding-top:56px}}
+@media(max-width:560px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+/* first visit */
+.vh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.vh .lead{margin:0}
+.steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line)}
+.steps li{padding:32px 28px 8px 0;position:relative}
+.steps li+li{padding-left:28px;border-left:1px solid var(--line)}
+.steps li::before{content:"";position:absolute;top:-6px;left:0;width:11px;height:11px;border-radius:50%;background:var(--sky);box-shadow:0 0 0 5px #f7f9fc}
+.steps li+li::before{left:28px}
+.steps span{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky)}
+.steps h3{margin:12px 0 10px}
+.steps p{font-size:15px}
+.bring{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:20px 24px;font-size:15px}
+.bring b{color:var(--navy)}
+@media(max-width:980px){.vh{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(3){border-left:0;padding-left:0}.steps li:nth-child(3)::before{left:0}.steps li:nth-child(n+3){border-top:1px solid var(--line);margin-top:8px}}
+@media(max-width:560px){.steps{grid-template-columns:minmax(0,1fr)}.steps li,.steps li+li{border-left:0;padding:26px 0 6px}.steps li::before,.steps li+li::before{left:0}.steps li+li{border-top:1px solid var(--line)}}
+/* location */
+.loc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:20px;margin-top:64px}
+.lp{margin:0;position:relative;border-radius:10px;overflow:hidden;min-height:340px}
+.lp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.lp figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 22px 18px;color:#fff;font-size:13.5px;font-weight:600;background:linear-gradient(0deg,rgba(15,39,66,.85),transparent)}
+.mapc{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);min-height:340px}
+.mapc{background:#eef2f6}.mimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%;filter:saturate(.75)}.pin{position:absolute;left:50%;top:54%;width:34px;height:34px;margin:-34px 0 0 -17px;background:var(--navy);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 10px 20px -6px rgba(15,39,66,.6)}.pin::after{content:"";position:absolute;inset:11px;border-radius:50%;background:#fff}.osm{position:absolute;right:8px;bottom:6px;font-size:10.5px;background:rgba(255,255,255,.85);padding:2px 6px;border-radius:4px;color:#4a5a70}
+.mcard{position:absolute;left:20px;bottom:20px;background:#fff;border-radius:8px;padding:18px 20px;box-shadow:0 20px 40px -20px rgba(15,39,66,.4);max-width:260px}
+.mcard b{font:500 19px/1.2 var(--serif);color:var(--navy)}
+.mcard p{font-size:13.5px;margin:6px 0 14px}
+.mcard .btn{padding:10px 16px;font-size:13px}
+@media(max-width:900px){.loc{grid-template-columns:minmax(0,1fr);margin-top:48px}.lp{min-height:220px}.mapc{min-height:300px}}
+/* faq */
+.faq{background:#fff;border-top:1px solid var(--line)}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:40px clamp(40px,7vw,100px)}
+.faq .lead a{color:var(--navy);font-weight:600}
+details{border-bottom:1px solid var(--line)}
+details:first-child{border-top:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;padding:22px 44px 22px 0;position:relative;font:400 22px/1.3 var(--serif);color:var(--ink)}
+summary::-webkit-details-marker{display:none}
+summary::before,summary::after{content:"";position:absolute;right:8px;top:50%;width:14px;height:1.5px;background:var(--sky);transition:transform .2s ease-out}
+summary::after{transform:rotate(90deg)}
+details[open] summary::after{transform:rotate(0)}
+details p{padding:0 40px 22px 0;font-size:15.5px}
+@media(max-width:900px){.faq .wrap{grid-template-columns:minmax(0,1fr)}summary{font-size:19px}}
+/* press */
+.press{background:var(--navy);color:#c9d6e6}
+.press h2,.press h3{color:#fff}.press h2 em{color:var(--skyl)}
+.ph{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:48px}
+.ph .lead{color:#c9d6e6;margin-bottom:0}
+.pb{display:flex;gap:12px;flex-wrap:wrap}
+.press .btn.w{background:#fff;color:var(--navy)}
+.press .btn.o{border:1px solid rgba(255,255,255,.4);color:#fff;background:none}
+.pg{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px}
+.pf{display:grid;grid-template-rows:auto 1fr;background:var(--navy2);border-radius:8px;overflow:hidden;text-decoration:none;color:inherit}
+.pf img{width:100%;aspect-ratio:16/8;object-fit:cover}
+.pf div{padding:28px 32px}
+.press span{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--skyl)}
+.pf h3{font-size:clamp(22px,2.2vw,30px);line-height:1.2;margin:12px 0}
+.pf b{display:inline-block;margin-top:14px;color:#fff;font-size:14px}
+.pl{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.15)}
+.pl a{display:block;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.15);text-decoration:none}
+.pl h3{font-size:21px;line-height:1.3;margin-top:10px;transition:color .15s}
+.pl a:hover h3,.pf:hover h3{color:var(--skyl)}
+@media(max-width:900px){.pg{grid-template-columns:minmax(0,1fr)}.pf div{padding:22px}}
+.stars{font:14px/1 var(--sans);color:#e0a526;letter-spacing:2px;vertical-align:middle}
+@media(max-width:600px){.mapc{min-height:440px}.mcard{top:12px;bottom:auto;left:12px;right:12px;max-width:none}}
+/* tablet fixes */
+@media(max-width:980px) and (min-width:601px){
+ .about .pic{max-width:none}.about .pic img{aspect-ratio:16/9;object-position:center 20%}
+ .reasons{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:32px}
+ .contact .wrap:not(.loc){grid-template-columns:minmax(0,1fr)}
+ .contact form{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:980px){
+ .steps{gap:16px;border-top:0}
+ .steps li,.steps li+li,.steps li:nth-child(n+3){background:#fff;border:1px solid var(--line)!important;border-radius:10px;padding:24px!important;margin:0}
+ .steps li::before,.steps li+li::before{display:none}
+}
+/* footer */
+footer{background:var(--navy);color:rgba(255,255,255,.66);font-size:14.5px}
+.fcta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:64px;border-bottom:1px solid rgba(255,255,255,.12)}
+.fcta h2{color:#fff;font-size:clamp(30px,3.4vw,44px);max-width:14em}
+.fcols{display:grid;grid-template-columns:1.4fr 1fr 1.2fr 1fr;gap:40px;padding-block:56px}
+.fcols h4{font:600 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.45);margin:0 0 18px}
+.fcols ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.fcols a{text-decoration:none}.fcols a:hover{color:#fff}
+.fcols .logo{color:#fff;margin-bottom:18px}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-block:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px}
+@media(max-width:900px){.fcols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.fcols{gap:32px 20px;padding-block:40px}.fcols>div:first-child{grid-column:1/-1}.fcta{padding-block:44px}}
+
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#hero" aria-label="Advance Pain Care, home">
+      <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M21 8c-3 4-3 8 0 11s3 8 0 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="12" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="21" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="30" r="2.2" fill="#3d7fc4"/></svg>
+      <span><b>Advance Pain Care</b><small>Spine, joint &amp; nerve pain</small></span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Main">
+      <div class="dd"><button type="button" aria-expanded="false">About</button>
+        <div class="panel small"><a href="#about">Our physician</a><a href="#team">Our team</a><a href="#credentials">Training &amp; credentials</a><a href="#gallery">Inside the clinic</a><a href="#stories">Patient stories</a></div>
+      </div>
+      <div class="dd"><button type="button" aria-expanded="false">Treatments</button>
+        <div class="panel mega"><div class="wrap">
+          <div><h5>Spine injections</h5><a href="#services">Epidural steroid injections</a><a href="#services">Facet joint injections</a><a href="#services">SI joint injections</a><a href="#services">Selective nerve root block</a></div>
+          <div><h5>Nerve procedures</h5><a href="#services">Radiofrequency ablation</a><a href="#services">Genicular nerve ablation</a><a href="#services">Occipital nerve block</a><a href="#services">Sympathetic nerve blocks</a></div>
+          <div><h5>Advanced therapies</h5><a href="#services">Spinal cord stimulation</a><a href="#services">Peripheral nerve stimulation</a><a href="#services">Kyphoplasty</a><a href="#services">MILD® procedure</a></div>
+          <div><h5>Joints &amp; regenerative</h5><a href="#services">Joint injections</a><a href="#services">PRP therapy</a><a href="#services">Gel injections</a><a href="#services">Trigger point injections</a></div>
+          <a class="feat" href="#map"><img src="img/anatomy.jpg" width="960" height="636" alt="" loading="lazy"><span>Not sure what you need?</span><b>Start with where it hurts</b></a>
+        </div></div>
+      </div>
+      <div class="dd"><button type="button" aria-expanded="false">Conditions</button>
+        <div class="panel mega"><div class="wrap">
+          <div><h5>Back &amp; neck</h5><a href="#map">Lower back pain</a><a href="#map">Neck pain</a><a href="#map">Herniated disc</a><a href="#map">Spinal stenosis</a><a href="#map">Sciatica</a></div>
+          <div><h5>Joints</h5><a href="#map">Knee pain &amp; arthritis</a><a href="#map">Hip pain</a><a href="#map">Shoulder pain</a><a href="#map">SI joint pain</a><a href="#map">Compression fractures</a></div>
+          <div><h5>Nerves</h5><a href="#map">Peripheral neuropathy</a><a href="#map">Diabetic nerve pain</a><a href="#map">CRPS</a><a href="#map">Pain after surgery</a><a href="#map">Shingles pain</a></div>
+          <div><h5>Head</h5><a href="#map">Chronic migraine</a><a href="#map">Occipital neuralgia</a><a href="#map">Neck-related headache</a></div>
+          <a class="feat" href="#map"><img src="img/headache.jpg" width="960" height="640" alt="" loading="lazy"><span>Interactive guide</span><b>Where does it hurt?</b></a>
+        </div></div>
+      </div>
+      <div class="dd"><button type="button" aria-expanded="false">Patients</button>
+        <div class="panel small"><a href="#visit">Your first visit</a><a href="#insurance">Insurance &amp; billing</a><a href="#faq">Questions &amp; answers</a><a href="#contact">Patient forms</a><a href="#stories">Reviews</a></div>
+      </div>
+      <a href="#blog">Blog</a><a href="#contact">Contact</a>
+    </nav>
+    <a class="btn n" href="#contact">Request an appointment</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
+  </div>
+</header>
+
+<nav class="dots" id="dots" aria-label="Page sections"></nav>
+
+<main>
+<section class="hero" id="hero" data-dot="Welcome">
+  <img class="bg" src="img/consult.jpg" width="960" height="640" alt="" fetchpriority="high">
+  <div class="wrap">
+    <div>
+      <p class="ey">Interventional pain management</p>
+      <h1>Find the <i>source</i> of your pain. Then treat it.</h1>
+      <p class="lead">Minimally invasive, image-guided care for neck, back, joint and nerve pain, from physicians who take the time to explain every option.</p>
+      <div class="acts">
+        <a class="btn w" href="#contact">Request an appointment</a>
+        <a class="btn ow" href="#about">Meet our physician</a>
+      </div>
+      <div class="meta">
+        <div>Board-certified in<b>Pain medicine</b></div>
+        <div>Most procedures<b>Same-day, in office</b></div>
+        <div>New patients<b>No referral needed</b></div>
+      </div>
+    </div>
+    <aside class="slot" aria-label="Book a new-patient visit">
+      <div class="sh"><b>Book a new-patient visit</b><span class="live">Accepting patients</span></div>
+      <div class="sb">
+        <p class="lab">Choose a day</p>
+        <div class="days" id="days"></div>
+        <p class="lab">Available times</p>
+        <div class="times" id="times"></div>
+        <a class="btn n" href="#contact" id="slotGo">Request <span id="slotSel"></span></a>
+        <p class="call">Prefer to talk? <a href="tel:+15555550142">(555) 555-0142</a></p>
+      </div>
+    </aside>
+  </div>
+</section>
+
+<section class="trust" aria-label="At a glance">
+  <div class="wrap">
+    <div><b>9+</b><p>Minimally invasive treatments under one roof</p></div>
+    <div><b>&lt; 7 days</b><p>Typical wait for a first visit</p></div>
+    <div><b>4.9 <span class="stars" aria-label="out of 5 stars">&#9733;&#9733;&#9733;&#9733;&#9733;</span></b><p>Average patient rating (sample)</p></div>
+    <div><b>Medicare</b><p>and most major PPO plans accepted</p></div>
+  </div>
+</section>
+
+<section class="sec about" id="about" data-dot="About">
+  <div class="wrap">
+    <div class="pic">
+      <img src="img/physician.jpg" width="960" height="1440" alt="Dr. Michael Grant, medical director of Advance Pain Care" loading="lazy">
+      <div class="motto"><span>His approach</span><p>“Pain is a symptom. My job is to find what is causing it.”</p></div>
+    </div>
+    <div class="body">
+      <p class="ey">Meet the founder</p>
+      <h2>Michael Grant, MD<small>Medical director, interventional pain medicine</small></h2>
+      <p>Dr. Grant founded Advance Pain Care with one goal: stop treating chronic pain as something patients have to live with. Every visit starts with a careful exam and a review of your imaging, so the plan is built on where the pain truly comes from.</p>
+      <p>He specializes in image-guided spine injections, radiofrequency ablation, spinal cord stimulation and joint care, and always begins with the least invasive option likely to work for you.</p>
+      <ul class="mem">
+        <li>Board certified, anesthesiology and pain medicine</li>
+        <li>Fellowship-trained in interventional pain management</li>
+        <li>Member, American Society of Interventional Pain Physicians</li>
+      </ul>
+      <div class="acts"><a class="btn n" href="#contact">Book with Dr. Grant</a><a class="btn o" href="#credentials">Training &amp; credentials</a></div>
+      <p class="note">Sample profile and stock photo, to be replaced with your physician's details.</p>
+    </div>
+  </div>
+</section>
+
+<section class="sec team" id="team" data-dot="Team">
+  <div class="wrap center">
+    <p class="ey c">Our team</p>
+    <h2>Specialists who listen first.</h2>
+    <p class="lead">A physician and a nurse practitioner working on one plan for your pain, with the same faces at every visit.</p>
+    <div class="grid">
+      <article class="card" style="text-align:left"><img src="img/doctor2.jpg" width="960" height="640" alt="Dr. Michael Grant in a white coat" loading="lazy"><div><h3>Michael Grant, MD</h3><span>Founder · Pain medicine physician</span><p>Leads every new evaluation and performs all procedures, from epidurals to spinal cord stimulator trials.</p><a class="more" href="#about">Read full profile</a></div></article>
+      <article class="card" style="text-align:left"><img src="img/nurse.jpg" width="960" height="640" alt="Sarah Collins, nurse practitioner, reviewing a patient chart" loading="lazy"><div><h3>Sarah Collins, FNP-C</h3><span>Family nurse practitioner</span><p>Guides follow-up visits, medication plans and patient education, and is your first call between visits.</p><a class="more" href="#contact">Read full profile</a></div></article>
+    </div>
+    <p class="note">Sample team members and stock photos.</p>
+  </div>
+</section>
+
+<section class="sec bone map" id="map" data-dot="Conditions">
+  <div class="wrap">
+    <div>
+      <p class="ey">Find your pain</p>
+      <h2>Where does it <i>hurt?</i></h2>
+      <p class="lead">Tap the area on the body. You'll see what the pain often is and how we usually treat it, before you ever pick up the phone.</p>
+    </div>
+    <svg viewBox="0 0 300 580" role="group" aria-label="Body seen from behind. Select a painful area.">
+      <g class="fig">
+        <ellipse cx="150" cy="60" rx="31" ry="37"/><path d="M135 92h30l5 28h-40z"/>
+        <path d="M98 122q52-16 104 0q22 8 22 38l-10 92q-8 46-18 68H104q-10-22-18-68l-10-92q2-30 22-38z"/>
+        <path d="M80 130q-22 10-26 50l-8 90q-2 30 6 48h14q4-28 6-48l14-80z"/><path d="M220 130q22 10 26 50l8 90q2 30-6 48h-14q-4-28-6-48l-14-80z"/>
+        <path d="M104 316h92q10 34 4 56H100q-6-22 4-56z"/><path d="M101 366h48l-4 104-4 70h-26l-4-70z"/><path d="M151 366h48l-10 104-4 70h-26l-4-70z"/>
+        <ellipse cx="128" cy="552" rx="18" ry="9"/><ellipse cx="172" cy="552" rx="18" ry="9"/>
+      </g>
+      <path class="spine" d="M150 104V318"/>
+      <g id="spots"></g>
+    </svg>
+    <div class="info" aria-live="polite">
+      <h3 id="iT"></h3><p id="iP"></p>
+      <p class="lab">Often caused by</p><ul class="tags" id="iC"></ul>
+      <p class="lab">How we may treat it</p><ul class="tags" id="iX"></ul>
+      <a class="btn n" href="#contact" id="iB">Request an appointment</a>
+    </div>
+  </div>
+  <div class="wrap cidx">
+    <div class="chd"><div><p class="ey">Conditions we treat</p><h2>20+ causes of chronic pain, <em>one clinic.</em></h2></div><p class="lead">If your condition isn't listed, ask us. Most pain has a source we can find and treat.</p></div>
+    <div class="cgrid">
+    <article class="cc"><div class="cct"><span class="cic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20"/><rect x="8" y="4" width="8" height="3" rx="1.5"/><rect x="8" y="10.5" width="8" height="3" rx="1.5"/><rect x="8" y="17" width="8" height="3" rx="1.5"/></svg></span><b>01</b></div><h3>Back &amp; neck</h3><p>The spine and the nerves that leave it.</p><ul><li><a href="#map">Lower back pain</a></li><li><a href="#map">Neck pain</a></li><li><a href="#map">Herniated disc</a></li><li><a href="#map">Spinal stenosis</a></li><li><a href="#map">Sciatica</a></li></ul><a class="more" href="#services">Treatments for this &rarr;</a></article>
+    <article class="cc"><div class="cct"><span class="cic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M9 2v8l-2 4v8M15 2v7l2 5v8"/><circle cx="12" cy="12" r="2.5"/></svg></span><b>02</b></div><h3>Joints</h3><p>Arthritis and wear in weight-bearing joints.</p><ul><li><a href="#map">Knee arthritis</a></li><li><a href="#map">Hip pain</a></li><li><a href="#map">Shoulder pain</a></li><li><a href="#map">SI joint pain</a></li><li><a href="#map">Compression fractures</a></li></ul><a class="more" href="#services">Treatments for this &rarr;</a></article>
+    <article class="cc"><div class="cct"><span class="cic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M12 3v6M12 9l-6 6M12 9l6 6M6 15l-2 5M6 15l2 5M18 15l-2 5M18 15l2 5"/><circle cx="12" cy="9" r="2"/></svg></span><b>03</b></div><h3>Nerves</h3><p>Burning, tingling and electric pain.</p><ul><li><a href="#map">Peripheral neuropathy</a></li><li><a href="#map">Diabetic nerve pain</a></li><li><a href="#map">CRPS</a></li><li><a href="#map">Pain after surgery</a></li><li><a href="#map">Shingles pain</a></li></ul><a class="more" href="#services">Treatments for this &rarr;</a></article>
+    <article class="cc"><div class="cct"><span class="cic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M7 20v-3a6 6 0 1110 0v3"/><path d="M9 10h.01M14 7c1 1 2 2 2 4"/></svg></span><b>04</b></div><h3>Head &amp; muscles</h3><p>Headache and muscle pain that won't let go.</p><ul><li><a href="#map">Chronic migraine</a></li><li><a href="#map">Occipital neuralgia</a></li><li><a href="#map">Neck-related headache</a></li><li><a href="#map">Myofascial pain</a></li><li><a href="#map">Fibromyalgia</a></li></ul><a class="more" href="#services">Treatments for this &rarr;</a></article>
+    </div>
+  </div>
+</section>
+
+<section class="sec dark" id="services" data-dot="Treatments">
+  <div class="wrap">
+    <div class="thead">
+      <div><p class="ey">Treatments</p><h2>Minimally invasive care,<br>aimed at the source.</h2><p class="lead">From the first visit to follow-up, every plan begins with the gentlest treatment likely to help.</p></div>
+      <a class="btn ow" href="#contact">All treatments</a>
+    </div>
+    <div class="tgrid">
+      <div class="tpic"><img src="img/anatomy.jpg" width="960" height="636" alt="An anatomical model showing the nerves of the head, neck and spine" loading="lazy"><div><span>Every plan starts here</span><p>Your pain, explained in plain language.</p></div></div>
+      <div class="tlist" id="tlist"></div>
+    </div>
+  </div>
+</section>
+
+<section class="bone cred" id="credentials" data-dot="Credentials">
+  <div class="l">
+    <p class="ey">Training &amp; credentials</p>
+    <h2>Years of training in one field: relieving pain.</h2>
+    <ol class="tl">
+      <li><span>Medical school</span><p>Doctor of Medicine, university medical school</p></li>
+      <li><span>Residency</span><p>Anesthesiology, academic medical center</p></li>
+      <li><span>Fellowship</span><p>Interventional pain medicine</p></li>
+      <li><span>Practice</span><p>Founder and medical director, Advance Pain Care</p></li>
+    </ol>
+    <div class="boards">
+      <div><span>Board certification</span><p>American Board of Anesthesiology, pain medicine</p></div>
+      <div><span>Hospital privileges</span><p>Your local hospital partners listed here</p></div>
+    </div>
+    <p class="note">Sample timeline, to be filled with the physician's real training.</p>
+  </div>
+  <div class="r"><img src="img/visit.jpg" width="960" height="640" alt="A patient arriving for an evaluation with the physician" loading="lazy"></div>
+</section>
+
+<section class="sec why" id="why" data-dot="Why us">
+  <div class="wrap">
+    <div class="pic2">
+      <p class="ey">Why patients choose us</p>
+      <h2>Less pain. More of your life back.</h2>
+      <p class="lead">We find where your pain comes from and treat it with the least invasive option that will work, so you can get back to work, family and the things you enjoy.</p>
+      <img src="img/headache.jpg" width="960" height="640" alt="A patient explaining her headaches to the doctor and nurse" loading="lazy">
+    </div>
+    <ul class="reasons">
+      <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="M8.5 14l-1.5 8 5-3 5 3-1.5-8"/></svg></div><div><h3>Specialist expertise</h3><p>Board-certified, fellowship-trained pain physicians who perform every procedure themselves.</p></div></li>
+      <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg></div><div><h3>Precise, image-guided care</h3><p>Live X-ray and ultrasound guidance place treatment exactly where the pain starts, so it works better and wears off slower.</p></div></li>
+      <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg></div><div><h3>Unhurried, honest visits</h3><p>We listen first, explain your options in plain words and decide on the plan with you, never for you.</p></div></li>
+      <li><div class="ic"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h4l2-5 4 10 2-5h4"/></svg></div><div><h3>Beyond prescriptions</h3><p>Procedures, physical therapy and careful medicine work together, with opioids used rarely, if at all.</p></div></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" aria-label="Our mission">
+  <img src="img/waiting.jpg" width="960" height="640" alt="" loading="lazy">
+  <div class="wrap">
+    <p class="ey">Our mission</p>
+    <h2>Nobody should be told to just live with pain.</h2>
+    <p class="lead">Chronic pain affects about 1 in 5 adults in the United States (CDC). We built this practice to give each of them a real diagnosis and a real plan.</p>
+    <div class="acts"><a class="btn w" href="#contact">Request an appointment</a><a class="btn ow" href="tel:+15555550142">Call (555) 555-0142</a></div>
+    <div class="stats">
+      <div><b>1 in 5</b><span>US adults live with chronic pain (CDC, about)</span></div>
+      <div><b>15–30 min</b><span>Typical length of an in-office procedure</span></div>
+      <div><b>Same day</b><span>Most patients go home right after treatment</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec visit" id="visit" data-dot="First visit">
+  <div class="wrap">
+    <div class="vh"><div><p class="ey">New patients</p><h2>Your first visit, step by step.</h2></div><p class="lead">You'll leave the first appointment knowing what is causing your pain and what we plan to do about it.</p></div>
+    <ol class="steps">
+      <li><span>Step 1</span><h3>Request a time</h3><p>Book online or call. No referral is needed for most plans, and we check your insurance before you arrive.</p></li>
+      <li><span>Step 2</span><h3>A full evaluation</h3><p>About 45 minutes with your physician: an exam, a review of your MRI or X-rays, and how pain affects your day.</p></li>
+      <li><span>Step 3</span><h3>A written plan</h3><p>The likely cause, the treatment we recommend, what it costs with your plan, and what to try at home first.</p></li>
+      <li><span>Step 4</span><h3>Treatment &amp; follow-up</h3><p>Most procedures happen right here. We call after each one and track your pain score to make sure it works.</p></li>
+    </ol>
+    <div class="bring"><b>What to bring:</b> photo ID, insurance card, a list of your medicines, and any imaging reports from the last two years.</div>
+  </div>
+</section>
+
+
+<section class="sec bone" id="gallery" data-dot="Gallery" style="padding-bottom:clamp(72px,9vw,128px)">
+  <div class="wrap center">
+    <p class="ey c">Inside the clinic</p>
+    <h2>Care that feels personal.</h2>
+    <p class="lead">Bright, quiet rooms where consultations, image-guided procedures and follow-ups happen.</p>
+  </div>
+  <div class="gal">
+    <figure><img src="img/consult.jpg" width="960" height="640" alt="Physician explaining a treatment plan to a patient" loading="lazy"><figcaption>First consultation</figcaption></figure>
+    <figure><img src="img/physician.jpg" width="960" height="1440" alt="Physician reviewing imaging on a tablet" loading="lazy"><figcaption>Reviewing your imaging</figcaption></figure>
+    <figure><img src="img/anatomy.jpg" width="960" height="636" alt="Spine and nerve model used to explain treatment" loading="lazy"><figcaption>Explaining the plan</figcaption></figure>
+    <figure><img src="img/waiting.jpg" width="960" height="640" alt="Waiting area with tall windows" loading="lazy"><figcaption>Our waiting area</figcaption></figure>
+    <figure><img src="img/nurse.jpg" width="960" height="640" alt="Nurse practitioner preparing for a visit" loading="lazy"><figcaption>Follow-up care</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec press" id="press" data-dot="In the news">
+  <div class="wrap">
+    <div class="ph"><div><p class="ey">In the news</p><h2>Recognized by peers. <em>Trusted by patients.</em></h2><p class="lead">Talks, features and awards from the community and the medical field.</p></div>
+      <div class="pb"><a class="btn w" href="#press">&#9654;&nbsp; Watch the video</a><a class="btn o" href="#press">All coverage</a></div></div>
+    <div class="pg">
+      <a class="pf" href="#press"><img src="img/visit.jpg" width="960" height="640" alt="" loading="lazy"><div><span>Local Health Journal &middot; Sample</span><h3>Treating back pain without surgery: a local clinic's plain-language approach</h3><p>How image-guided injections and a written plan help patients avoid the operating room.</p><b>Read the story &rarr;</b></div></a>
+      <div class="pl">
+        <a href="#press"><span>Award &middot; Sample</span><h3>Top Doctors in Pain Medicine, regional readers' poll</h3></a>
+        <a href="#press"><span>Podcast &middot; Sample</span><h3>"Pain is a symptom": Dr. Grant on finding the real cause</h3></a>
+        <a href="#press"><span>Community talk &middot; Sample</span><h3>Free seminar: living well with arthritis and sciatica</h3></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec tq" id="stories" data-dot="Patients">
+  <div class="wrap" style="display:block">
+    <p class="ey">Patient stories</p>
+    <h2>In their words.</h2>
+  </div>
+  <div class="wrap">
+    <div class="quote">
+      <img src="img/headache.jpg" width="960" height="640" alt="" id="qImg" loading="lazy">
+      <div><blockquote id="qText"></blockquote><cite id="qWho"></cite><p class="note">Sample reviews. Replaced with real patient reviews, with their permission.</p></div>
+    </div>
+    <div class="who" role="tablist" aria-label="Choose a patient story" id="who"></div>
+  </div>
+</section>
+
+
+
+
+<section class="sec dark" id="blog" data-dot="Blog">
+  <div class="wrap">
+    <div class="thead"><div><p class="ey">Our blog</p><h2>Plain answers about <em>back, joint and nerve pain.</em></h2></div><a class="btn ow" href="#blog">All articles</a></div>
+    <div class="posts">
+      <a class="post" href="#blog"><div class="pi"><img src="img/anatomy.jpg" width="960" height="640" alt="" loading="lazy"><em>Treatments</em></div><div class="pc"><span>Article</span><h3>Radiofrequency ablation: how long does the relief last?</h3><p>What happens during the procedure, who it helps, and why relief often lasts six months or more.</p><div class="pm"><small>Dec 2, 2026 &middot; 5 min read</small><i aria-hidden="true">&rarr;</i></div></div></a>
+      <a class="post" href="#blog"><div class="pi"><img src="img/headache.jpg" width="960" height="640" alt="" loading="lazy"><em>Conditions</em></div><div class="pc"><span>Article</span><h3>When a headache actually starts in your neck</h3><p>Cervicogenic headaches are often missed. Here is how to tell them apart from migraine.</p><div class="pm"><small>Nov 18, 2026 &middot; 4 min read</small><i aria-hidden="true">&rarr;</i></div></div></a>
+      <a class="post" href="#blog"><div class="pi"><img src="img/visit.jpg" width="960" height="640" alt="" loading="lazy"><em>New patients</em></div><div class="pc"><span>Article</span><h3>Your first visit: what to bring and what to expect</h3><p>A short checklist so your first appointment answers as many questions as possible.</p><div class="pm"><small>Nov 4, 2026 &middot; 3 min read</small><i aria-hidden="true">&rarr;</i></div></div></a>
+    </div>
+    <p class="note" style="color:#8fa3bb">Sample articles.</p>
+  </div>
+</section>
+
+<section class="sec ins" id="insurance" data-dot="Insurance">
+  <div class="wrap">
+    <div class="box">
+      <div class="it">
+        <p class="ey">Insurance</p><h2>Medicare and most PPO plans <em>accepted.</em></h2>
+        <p>We verify your benefits before the first visit, so there are no surprises. Not sure about your plan? Call us and we'll check for you.</p>
+        <ul class="chk"><li>Benefits checked before you arrive</li><li>No referral needed for most plans</li><li>Clear self-pay prices if you're uninsured</li></ul>
+        <div class="acts"><a class="btn n" href="tel:+15555550142">Call (555) 555-0142</a><a class="btn o" href="#contact">Request an appointment</a></div>
+      </div>
+      <div class="ip"><p class="lab">Plans we commonly accept</p>
+        <div class="plans"><span>Medicare</span><span>Blue Cross<br>Blue Shield</span><span>Aetna</span><span>Cigna</span><span>United<br>Healthcare</span><span>Humana</span><span>Workers'<br>comp</span><span>Auto &amp;<br>personal injury</span></div>
+        <p class="note">Sample plan list, to be confirmed with the practice.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec faq" id="faq" data-dot="FAQ">
+  <div class="wrap">
+    <div><p class="ey">Questions &amp; answers</p><h2>What patients ask before the first visit.</h2><p class="lead">Can't find your question? Call us at <a href="tel:+15555550142">(555) 555-0142</a>.</p></div>
+    <div class="qa" id="qa"></div>
+  </div>
+</section>
+
+<section class="sec contact" id="contact" data-dot="Contact">
+  <div class="wrap">
+    <div>
+      <p class="ey">Get in touch</p>
+      <h2>Tell us where it hurts. We'll take it from there.</h2>
+      <p class="lead">Send a request and our team will call you back within one business day to confirm a time.</p>
+      <ul class="offices">
+        <li><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0119 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></div><div><span>Main office</span><p>1200 Example Parkway, Suite 300<br>Your City, ST 00000</p></div></li>
+        <li><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><div><span>Appointments &amp; questions</span><p><a href="tel:+15555550142">(555) 555-0142</a> &nbsp;·&nbsp; Fax (555) 555-0143</p></div></li>
+        <li><div class="ic"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><div><span>Hours</span><p>Monday to Friday, 8:00 am to 5:00 pm</p></div></li>
+      </ul>
+      <p class="note">Address, phone and hours are samples.</p>
+    </div>
+    <form id="form" novalidate>
+      <p class="ey">Request an appointment</p>
+      <label>Full name<input id="fName" autocomplete="name"><span class="err" id="eName"></span></label>
+      <label>Phone<input id="fPhone" type="tel" autocomplete="tel"><span class="err" id="ePhone"></span></label>
+      <label>Email<input id="fEmail" type="email" autocomplete="email"></label>
+      <label>Preferred time<select id="fTime"></select></label>
+      <label>Where is the pain?<select id="fArea"></select></label>
+      <label>Insurance<input id="fIns" placeholder="Medicare, Aetna…"></label>
+      <label class="f">What's going on?<textarea id="fNote" placeholder="Where it hurts, for how long, and what you've tried so far"></textarea></label>
+      <div class="fend"><p>Please don't include detailed medical records here. In an emergency, call 911.</p><button class="btn n" type="submit">Send request</button></div>
+      <div class="done" id="done" role="status"><b>Thank you. Your request is in.</b>We'll call you within one business day to confirm. (Mock-up: nothing is sent.)</div>
+    </form>
+  </div>
+  <div class="wrap loc">
+    <figure class="lp"><img src="img/waiting.jpg" width="960" height="640" alt="Waiting area of the clinic" loading="lazy"><figcaption>Free parking &middot; Ground-floor entrance &middot; Wheelchair accessible</figcaption></figure>
+    <div class="mapc">
+      <img class="mimg" src="img/map.jpg" width="1120" height="600" alt="Map of the clinic area" loading="lazy"><span class="pin" aria-hidden="true"></span><small class="osm">&copy; OpenStreetMap contributors</small>
+      <div class="mcard"><b>Advance Pain Care</b><p>1200 Example Parkway, Suite 300<br>Your City, ST 00000</p><a class="btn n" href="https://www.google.com/maps/search/?api=1&amp;query=Medical+Center+Houston+TX" target="_blank" rel="noopener">Open in Google Maps</a></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fcta"><h2>Start with a conversation about your pain.</h2><div class="acts"><a class="btn w" href="#contact">Request an appointment</a><a class="btn ow" href="tel:+15555550142">(555) 555-0142</a></div></div>
+    <div class="fcols">
+      <div><a class="logo" href="#hero"><svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M21 8c-3 4-3 8 0 11s3 8 0 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="12" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="21" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="30" r="2.2" fill="#3d7fc4"/></svg><span><b>Advance Pain Care</b></span></a><p>Interventional pain management for the neck, back, joints and nerves. advancepaincare.org</p></div>
+      <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#team">Our team</a></li><li><a href="#stories">Patient stories</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li></ul></div>
+      <div><h4>Treatments</h4><ul><li><a href="#services">Epidural steroid injections</a></li><li><a href="#services">Radiofrequency ablation</a></li><li><a href="#services">Spinal cord stimulation</a></li><li><a href="#services">Nerve blocks</a></li><li><a href="#services">Joint &amp; PRP injections</a></li></ul></div>
+      <div><h4>Visit</h4><ul><li>1200 Example Parkway, Suite 300</li><li>Your City, ST 00000</li><li><a href="tel:+15555550142">(555) 555-0142</a></li><li>Mon–Fri, 8 am–5 pm</li></ul></div>
+    </div>
+    <div class="fbot"><span>© 2026 Advance Pain Care. All rights reserved.</span><span>Privacy policy · Accessibility · Notice of privacy practices</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const motion=!matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+/* header */
+const top=$("top");const onS=()=>top.classList.toggle("s",scrollY>40);addEventListener("scroll",onS,{passive:true});onS();
+$("burger").addEventListener("click",()=>{const o=$("nav").classList.toggle("open");$("burger").setAttribute("aria-expanded",o);top.classList.toggle("m",o)});
+$("nav").addEventListener("click",e=>{if(e.target.closest("a")){$("nav").classList.remove("open");$("burger").setAttribute("aria-expanded","false");document.querySelectorAll(".dd.open").forEach(x=>x.classList.remove("open"));top.classList.remove("m")}});
+document.querySelectorAll(".dd").forEach(dd=>{
+  const b=dd.querySelector("button");
+  b.addEventListener("click",()=>{const o=!dd.classList.contains("open");document.querySelectorAll(".dd.open").forEach(x=>{if(x!==dd){x.classList.remove("open");x.querySelector("button").setAttribute("aria-expanded","false")}});dd.classList.toggle("open",o);b.setAttribute("aria-expanded",o)});
+  dd.addEventListener("mouseenter",()=>{if(innerWidth>1180)top.classList.add("m")});
+  dd.addEventListener("mouseleave",()=>{if(innerWidth>1180){top.classList.remove("m");dd.classList.remove("open")}});
+});
+addEventListener("keydown",e=>{if(e.key==="Escape")document.querySelectorAll(".dd.open").forEach(x=>{x.classList.remove("open");x.querySelector("button").setAttribute("aria-expanded","false")})});
+
+/* side dots */
+const secs=[...document.querySelectorAll("[data-dot]")];
+$("dots").innerHTML=secs.map(s=>`<a href="#${s.id}" title="${esc(s.dataset.dot)}" aria-label="${esc(s.dataset.dot)}"></a>`).join("");
+const dl=[...$("dots").children];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){const i=secs.indexOf(e.target);dl.forEach((d,j)=>d.classList.toggle("on",i===j))}}),{rootMargin:"-45% 0px -50% 0px"});
+secs.forEach(s=>io.observe(s));
+
+/* treatments */
+const ico={
+ inj:'<path d="M19 5l-3-3M17.5 3.5L8 13l3 3 9.5-9.5M8 13l-3 3M5 16l3 3M3 21l3-3"/>',
+ rf:'<path d="M12 3c2 3 5 5 5 9a5 5 0 01-10 0c0-2 1-3.5 2-5 0 2 1 3 2 3 0-3 0-5 1-7z"/>',
+ scs:'<rect x="9" y="3" width="6" height="18" rx="3"/><path d="M5 8h2M5 12h2M5 16h2M17 8h2M17 12h2M17 16h2"/>',
+ nb:'<path d="M12 3v6M12 9c-3 0-5 2-5 5v7M12 9c3 0 5 2 5 5v7M7 14H4M17 14h3"/>',
+ ky:'<rect x="7" y="3" width="10" height="5" rx="2"/><rect x="7" y="10" width="10" height="5" rx="2"/><rect x="7" y="17" width="10" height="4" rx="2"/>',
+ jt:'<circle cx="12" cy="12" r="4"/><path d="M12 3v5M12 16v5"/>'
+};
+const tx=[["inj","Epidural Steroid Injections","Calm inflamed spinal nerves to ease neck, back and leg pain."],["rf","Radiofrequency Ablation","Gentle heat quiets arthritic joint nerves for 6 to 12 months of relief."],["scs","Spinal Cord Stimulation","A small device that changes pain signals. Try it for a week first."],["nb","Nerve Blocks","Relieve pain and pinpoint exactly which nerve is causing it."],["ky","Kyphoplasty","Stabilizes painful compression fractures, often with fast relief."],["jt","Joint &amp; PRP Injections","Steroid, gel and platelet-rich plasma for knees, hips and shoulders."],["nb","Peripheral Nerve Stimulation","A tiny lead near one nerve, for focused pain in a limb or joint."],["inj","MILD® Procedure","Relieves lumbar stenosis through a tiny opening. No implants, no stitches."]];
+$("tlist").innerHTML=tx.map(t=>`<article><svg viewBox="0 0 24 24" fill="none" stroke="#9cc3ea" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[t[0]]}</svg><h3>${t[1]}</h3><p>${t[2]}</p><a class="more" href="#contact">Learn more</a></article>`).join("");
+
+/* body map */
+const areas=[
+ {id:"head",n:"Head",x:150,y:46,t:"Headaches that keep coming back often start in the nerves at the base of the skull or in the neck.",c:["Migraine","Occipital neuralgia","Neck-related headache"],x2:["Occipital nerve block","Botox for migraine","Medication plan"]},
+ {id:"neck",n:"Neck",x:150,y:106,t:"Stiffness, pain that shoots into the shoulder or arm, or numb fingers can all start in the neck.",c:["Herniated disc","Facet arthritis","Pinched nerve"],x2:["Cervical epidural","Facet injection","Radiofrequency ablation"]},
+ {id:"shoulder",n:"Shoulder",x:210,y:140,t:"It may be the joint, the tendons around it, or a nerve from the neck sending pain down.",c:["Arthritis","Rotator cuff injury","Bursitis"],x2:["Joint injection","Suprascapular nerve block","PRP injection"]},
+ {id:"mid",n:"Mid back",x:150,y:190,t:"Pain between the shoulder blades or around the ribs, sometimes after a fall or from bone thinning.",c:["Compression fracture","Muscle strain","Shingles nerve pain"],x2:["Kyphoplasty","Trigger point injection","Intercostal nerve block"]},
+ {id:"low",n:"Lower back",x:150,y:272,t:"The most common reason people come to us. Pain can start in a disc, a small facet joint or a nerve root.",c:["Herniated disc","Spinal stenosis","Facet arthritis"],x2:["Epidural steroid injection","Radiofrequency ablation","Spinal cord stimulation"]},
+ {id:"hip",n:"Hip & buttock",x:186,y:340,t:"A deep ache on one side of the low back or buttock is often the sacroiliac joint, not the hip.",c:["SI joint pain","Hip arthritis","Piriformis syndrome"],x2:["SI joint injection","Hip injection","Radiofrequency ablation"]},
+ {id:"leg",n:"Leg (sciatica)",x:126,y:410,t:"Burning or electric pain down the back of the leg usually means a nerve root is being squeezed.",c:["Sciatica","Disc herniation","Foraminal stenosis"],x2:["Transforaminal epidural","Nerve root block","MILD procedure"]},
+ {id:"knee",n:"Knee",x:174,y:472,t:"For knees worn by arthritis there are real options between pain pills and a joint replacement.",c:["Knee arthritis","Meniscus wear","Pain after replacement"],x2:["Genicular nerve ablation","Gel injection","PRP injection"]},
+ {id:"feet",n:"Feet & nerves",x:128,y:550,t:"Numbness, tingling or burning in the feet often comes from damaged nerves, as in diabetes.",c:["Peripheral neuropathy","Diabetic nerve pain","CRPS"],x2:["Spinal cord stimulation","Peripheral nerve stimulation","Medication plan"]}
+];
+$("spots").innerHTML=areas.map(a=>`<g class="spot" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(a.n)}" data-id="${a.id}"><circle class="r" cx="${a.x}" cy="${a.y}" r="11"/><circle class="d" cx="${a.x}" cy="${a.y}" r="8"/></g>`).join("");
+const pick=id=>{const a=areas.find(x=>x.id===id);document.querySelectorAll(".spot").forEach(s=>s.setAttribute("aria-pressed",s.dataset.id===id));$("iT").textContent=a.n;$("iP").textContent=a.t;$("iC").innerHTML=a.c.map(c=>`<li>${esc(c)}</li>`).join("");$("iX").innerHTML=a.x2.map(c=>`<li>${esc(c)}</li>`).join("");$("iB").dataset.a=id;};
+document.querySelectorAll(".spot").forEach(s=>{s.addEventListener("click",()=>pick(s.dataset.id));s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(s.dataset.id)}})});
+$("fArea").innerHTML=areas.map(a=>`<option value="${a.id}">${esc(a.n)}</option>`).join("")+`<option value="other">Somewhere else</option>`;
+$("iB").addEventListener("click",()=>{$("fArea").value=$("iB").dataset.a});
+pick("low");
+
+/* slots (local dates) */
+const days=[];const d=new Date();d.setHours(12,0,0,0);
+while(days.length<5){d.setDate(d.getDate()+1);if(d.getDay()%6)days.push(new Date(d))}
+const pool=[["8:40 am","10:20 am","1:15 pm","3:30 pm"],["9:00 am","11:40 am","2:20 pm","4:10 pm"],["8:20 am","10:50 am","1:40 pm","3:00 pm"]];
+const fmt=x=>x.toLocaleDateString("en-US",{weekday:"short",month:"short",day:"numeric"});
+let di=0,ti=1;
+$("days").innerHTML=days.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===0}" aria-label="${esc(fmt(x))}">${esc(x.toLocaleDateString("en-US",{weekday:"short"}))}<b>${x.getDate()}</b></button>`).join("");
+$("fTime").innerHTML=`<option value="">First available</option>`+days.map((x,i)=>pool[i%3].map(t=>`<option>${esc(fmt(x)+", "+t)}</option>`).join("")).join("");
+const drawT=()=>{$("times").innerHTML=pool[di%3].map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===ti}">${esc(t)}</button>`).join("");$("slotSel").textContent=fmt(days[di]).replace(/^\w+, /,"")+", "+pool[di%3][ti]};
+drawT();
+$("days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;di=+b.dataset.i;$("days").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawT()});
+$("times").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ti=+b.dataset.i;drawT()});
+$("slotGo").addEventListener("click",()=>{$("fTime").value=fmt(days[di])+", "+pool[di%3][ti]});
+
+/* faq */
+const qa=[["Do I need a referral?","Most plans do not need one. If yours does, we'll request it from your primary doctor before your visit."],["Do the injections hurt?","We numb the skin first. Most people feel pressure and a brief sting, and the procedure takes 15 to 30 minutes."],["Will you just prescribe opioids?","No. We focus on treating the cause with procedures, therapy and non-opioid medicine. Opioids are used rarely, if at all."],["Can I drive home after a procedure?","After most injections, yes. If you receive sedation, please bring someone to drive you home."],["How soon will I feel better?","Some patients feel relief the same day; for others it builds over one to two weeks. We follow up to check."],["Is spinal cord stimulation permanent?","You try it first for about a week with a temporary lead. Only if it clearly helps do we discuss a long-term implant."]];
+$("qa").innerHTML=qa.map((x,i)=>`<details${i===0?" open":""}><summary>${esc(x[0])}</summary><p>${esc(x[1])}</p></details>`).join("");
+
+/* stories */
+const q=[["After two years of back pain and three different pills, one injection here did what nothing else had. I walked my daughter down the aisle without a cane.","Robert M.","Epidural patient","img/waiting.jpg"],["Dr. Grant actually looked at my MRI with me and explained it. For the first time I understood why my leg hurt.","Linda K.","Sciatica patient","img/headache.jpg"],["The ablation on my knee gave me my mornings back. I garden again.","James T.","Knee ablation patient","img/visit.jpg"],["Calm office, no rushing, and they called me the next day to check on me. That matters.","Patricia G.","Neck pain patient","img/consult.jpg"]];
+$("who").innerHTML=q.map((x,i)=>`<button role="tab" aria-selected="${i===0}" data-i="${i}">${esc(x[1])}</button>`).join("");
+const showQ=i=>{$("qText").textContent=q[i][0];$("qWho").innerHTML=`${esc(q[i][1])}<small>${esc(q[i][2])}</small>`;$("qImg").src=q[i][3];$("who").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",i===j))};
+$("who").addEventListener("click",e=>{const b=e.target.closest("button");if(b)showQ(+b.dataset.i)});
+showQ(0);
+
+/* form */
+$("form").addEventListener("submit",e=>{e.preventDefault();let ok=true;
+ const chk=(el,er,msg)=>{el.setAttribute("aria-invalid",!!msg);$(er).textContent=msg;if(msg)ok=false};
+ chk($("fName"),"eName",$("fName").value.trim().length<2?"Please enter your name.":"");
+ chk($("fPhone"),"ePhone",$("fPhone").value.replace(/\D/g,"").length<10?"Enter a 10-digit phone number.":"");
+ if(!ok)return;$("done").style.display="block";$("form").reset();$("fArea").value="low";});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
