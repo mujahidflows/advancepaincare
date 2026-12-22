@@ -460,8 +460,9 @@ details p{padding:0 40px 22px 0;font-size:15.5px}
 #gte,.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
 body{top:0!important}
 font[style]{background:none!important;box-shadow:none!important}
-@media(max-width:1180px){.lang{margin-left:auto;margin-right:10px}}
-@media(max-width:420px){#langB span{display:none}#langB{padding:9px}.lang{margin-right:6px}.top .logo{gap:8px;min-width:0}.top .logo b{font-size:19px;white-space:nowrap}.top .logo small{font-size:9px;letter-spacing:.12em}.top .logo svg{width:32px;height:32px}}
+@media(max-width:1180px){.lang{margin-left:auto;margin-right:-18px}
+.top:not(.s):not(.m):not(:has(.lang.open)) #langB,.top:not(.s):not(.m) #burger{background:rgba(15,39,66,.38);border-color:rgba(255,255,255,.7)!important;color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}}
+@media(max-width:420px){#langB span{display:none}#langB{padding:0;width:46px;height:46px;justify-content:center}#langB svg{width:18px;height:18px}.lang{margin-right:-18px}.top .logo{gap:8px;min-width:0}.top .logo b{font-size:19px;white-space:nowrap}.top .logo small{font-size:9px;letter-spacing:.12em}.top .logo svg{width:32px;height:32px}}
 /* footer */
 footer{background:var(--navy);color:rgba(255,255,255,.66);font-size:14.5px}
 .fcta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:64px;border-bottom:1px solid rgba(255,255,255,.12)}
