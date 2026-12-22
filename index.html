@@ -153,26 +153,46 @@ p{margin:0}
 @media(max-width:900px){.about .wrap{grid-template-columns:minmax(0,1fr)}.pic{max-width:520px}.pic img{aspect-ratio:4/3.6}.pic .motto{right:12px;bottom:16px}}
 
 /* body map */
-.map .wrap:not(.cidx){display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,320px) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.fig{fill:#dbe6f2;stroke:#c3d4e6;stroke-width:1.5}
-.spine{stroke:#a9bfd8;stroke-width:3;stroke-dasharray:2 7;stroke-linecap:round;fill:none}
-.spot{cursor:pointer;outline:none}
-.spot .d{fill:var(--sky);stroke:#fff;stroke-width:3;transition:r .16s ease-out}
-.spot .r{fill:var(--sky);opacity:0}
-.spot:hover .d,.spot:focus-visible .d,.spot[aria-pressed=true] .d{r:11}
-.spot[aria-pressed=true] .d{fill:var(--navy)}
-.spot[aria-pressed=true] .r{animation:pulse 2s ease-out infinite}
-@keyframes pulse{from{r:11;opacity:.35}to{r:30;opacity:0}}
-.info{background:#fff;border:1px solid var(--line);border-radius:6px;padding:32px}
-.info h3{font-size:30px}
-.info p{margin:12px 0 20px}
-.info .lab{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin:18px 0 10px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0}
-.tags li{font-size:13.5px;padding:7px 13px;border-radius:999px;background:var(--ice);color:var(--navy)}
-.info .btn{margin-top:26px}
-@media(max-width:980px){.map .wrap:not(.cidx){grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.map .wrap:not(.cidx)>div:first-child{grid-column:1/-1}.map svg{max-height:440px}}
-@media(max-width:600px){.map .wrap:not(.cidx){grid-template-columns:minmax(0,1fr)}.map svg{max-width:200px;margin-inline:auto}.info{padding:24px}}
-
+.bm .bmh{max-width:760px;margin:0 auto 48px;text-align:center}
+.bm .bmh .ey{justify-content:center}.bm h2 em{color:var(--sky)}
+.bmg{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:28px;align-items:start}
+.figc{background:radial-gradient(120% 80% at 50% 30%,#1d4777 0%,#0f2742 60%,#0b1d33 100%);border-radius:14px;padding:28px 20px 18px;position:sticky;top:104px;overflow:hidden}
+.figc::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(156,195,234,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(156,195,234,.07) 1px,transparent 1px);background-size:26px 26px}
+.figi{position:relative;aspect-ratio:300/580;max-height:600px;margin:0 auto}
+.bodysvg{position:absolute;inset:0;width:100%;height:100%}
+.body{fill:url(#bg1);stroke:#9cc3ea;stroke-width:1.4;stroke-opacity:.8}
+.bones{fill:none;stroke:#cfe3f7;stroke-opacity:.35;stroke-width:2;stroke-linecap:round}
+.vert{fill:#cfe3f7;fill-opacity:.45}
+.hot{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border:0;background:none;padding:0;cursor:pointer;border-radius:50%}
+.hot i{position:absolute;inset:14px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px rgba(61,127,196,.55),0 0 18px 6px rgba(156,195,234,.75);transition:transform .2s ease-out}
+.hot::before{content:"";position:absolute;inset:6px;border-radius:50%;border:2px solid rgba(156,195,234,.7);animation:ring 2.4s ease-out infinite}
+.hot[aria-selected=true] i{background:#ffcf5c;box-shadow:0 0 0 4px rgba(255,207,92,.45),0 0 26px 10px rgba(255,207,92,.6);transform:scale(1.15)}
+.hot[aria-selected=true]::before{border-color:rgba(255,207,92,.8)}
+.hot:hover i,.hot:focus-visible i{transform:scale(1.25)}
+.hot:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.hot b{position:absolute;left:50%;bottom:100%;transform:translate(-50%,4px);white-space:nowrap;background:#fff;color:var(--navy);font:600 12px/1 var(--sans);padding:7px 10px;border-radius:6px;opacity:0;pointer-events:none;transition:opacity .15s,transform .15s}
+.hot:hover b,.hot:focus-visible b,.hot[aria-selected=true] b{opacity:1;transform:translate(-50%,-2px)}
+@keyframes ring{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.hint{position:relative;text-align:center;color:#9cc3ea;font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;margin-top:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.chips button{font:600 14px/1 var(--sans);color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:11px 16px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chips button:hover{border-color:var(--navy)}
+.chips button[aria-selected=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.panel2{background:#fff;border:1px solid var(--line);border-radius:14px;padding:clamp(24px,3vw,36px);box-shadow:0 30px 60px -45px rgba(15,39,66,.35)}
+.panel2 .ey{margin-bottom:10px}
+.panel2 h3{font-size:clamp(28px,2.6vw,36px)}
+.panel2>p{margin:8px 0 6px;max-width:56ch}
+.grp{margin-top:22px}
+.grp h4{font:600 11.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--sky);margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.grp h4 span{font-weight:600;color:var(--mute);letter-spacing:.04em;text-transform:none}
+.grp h4::after{content:"";flex:1;height:1px;background:var(--line)}
+.grp ul{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 24px}
+.grp a{display:flex;gap:10px;align-items:flex-start;padding:7px 0;font-size:15px;line-height:1.4;color:var(--navy);text-decoration:none;border-bottom:1px dashed transparent}
+.grp a::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;border-radius:50%;background:var(--ice) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233d7fc4' stroke-width='3'%3E%3Cpath d='M6 12l4 4 8-8'/%3E%3C/svg%3E") center/10px no-repeat}
+.grp a:hover{color:var(--sky)}
+.pact{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;padding-top:24px;border-top:1px solid var(--line)}
+@media(max-width:980px){.bmg{grid-template-columns:minmax(0,1fr)}.figc{position:relative;top:0;max-width:440px;width:100%;margin:0 auto}.figi{max-height:460px}}
+@media(max-width:600px){.grp ul{grid-template-columns:minmax(0,1fr)}.chips{flex-wrap:nowrap;overflow-x:auto;margin-inline:calc(-1*max(4vw,16px));padding:2px max(4vw,16px) 6px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}.figi{max-height:400px}}
 /* treatments */
 .thead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:56px}
 .thead .lead{color:rgba(255,255,255,.72)}
@@ -427,6 +447,20 @@ details p{padding:0 40px 22px 0;font-size:15.5px}
  .steps li,.steps li+li,.steps li:nth-child(n+3){background:#fff;border:1px solid var(--line)!important;border-radius:10px;padding:24px!important;margin:0}
  .steps li::before,.steps li+li::before{display:none}
 }
+/* language */
+.lang{position:relative;margin-left:auto}
+.nav+.lang{margin-left:0}
+#langB{display:inline-flex;align-items:center;gap:7px;font:600 13px/1 var(--sans);color:inherit;background:none;border:1px solid currentColor;border-color:rgba(255,255,255,.35);border-radius:999px;padding:9px 12px;cursor:pointer}
+.top:is(.s,.m,:has(.dd.open),:has(.dd:focus-within),:has(.lang.open)) #langB{border-color:var(--line)}
+#langM{position:absolute;right:0;top:calc(100% + 8px);list-style:none;margin:0;padding:6px;background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 20px 40px -20px rgba(15,39,66,.35);min-width:150px;display:none;z-index:5}
+.lang.open #langM{display:block}
+#langM button{display:block;width:100%;text-align:left;font:500 14px/1 var(--sans);color:var(--navy);background:none;border:0;padding:11px 12px;border-radius:6px;cursor:pointer}
+#langM button:hover,#langM button[aria-current=true]{background:var(--ice)}
+#gte,.goog-te-banner-frame,.skiptranslate iframe,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
+body{top:0!important}
+font[style]{background:none!important;box-shadow:none!important}
+@media(max-width:1180px){.lang{margin-left:auto;margin-right:10px}}
+@media(max-width:420px){#langB span{display:none}#langB{padding:9px}.lang{margin-right:6px}.top .logo{gap:8px;min-width:0}.top .logo b{font-size:19px;white-space:nowrap}.top .logo small{font-size:9px;letter-spacing:.12em}.top .logo svg{width:32px;height:32px}}
 /* footer */
 footer{background:var(--navy);color:rgba(255,255,255,.66);font-size:14.5px}
 .fcta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:24px;padding-block:64px;border-bottom:1px solid rgba(255,255,255,.12)}
@@ -447,7 +481,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.66);font-size:14.5px}
 
 <header class="top" id="top">
   <div class="wrap">
-    <a class="logo" href="#hero" aria-label="Advance Pain Care, home">
+    <a class="logo notranslate" translate="no" href="#hero" aria-label="Advance Pain Care, home">
       <svg width="42" height="42" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M21 8c-3 4-3 8 0 11s3 8 0 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="12" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="21" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="30" r="2.2" fill="#3d7fc4"/></svg>
       <span><b>Advance Pain Care</b><small>Spine, joint &amp; nerve pain</small></span>
     </a>
@@ -478,6 +512,10 @@ footer{background:var(--navy);color:rgba(255,255,255,.66);font-size:14.5px}
       </div>
       <a href="#blog">Blog</a><a href="#contact">Contact</a>
     </nav>
+    <div class="lang notranslate" translate="no">
+      <button type="button" id="langB" aria-haspopup="true" aria-expanded="false" aria-label="Change language"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg><span id="langL">EN</span></button>
+      <ul id="langM" role="menu"><li><button type="button" role="menuitem" data-l="en">English</button></li><li><button type="button" role="menuitem" data-l="es">Español</button></li><li><button type="button" role="menuitem" data-l="ru">Русский</button></li></ul>
+    </div>
     <a class="btn n" href="#contact">Request an appointment</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><svg width="18" height="14" viewBox="0 0 18 14" aria-hidden="true"><path d="M0 1h18M0 7h18M0 13h18" stroke="currentColor" stroke-width="1.6"/></svg></button>
   </div>
@@ -561,29 +599,34 @@ footer{background:var(--navy);color:rgba(255,255,255,.66);font-size:14.5px}
   </div>
 </section>
 
-<section class="sec bone map" id="map" data-dot="Conditions">
-  <div class="wrap">
-    <div>
-      <p class="ey">Find your pain</p>
-      <h2>Where does it <i>hurt?</i></h2>
-      <p class="lead">Tap the area on the body. You'll see what the pain often is and how we usually treat it, before you ever pick up the phone.</p>
-    </div>
-    <svg viewBox="0 0 300 580" role="group" aria-label="Body seen from behind. Select a painful area.">
-      <g class="fig">
-        <ellipse cx="150" cy="60" rx="31" ry="37"/><path d="M135 92h30l5 28h-40z"/>
-        <path d="M98 122q52-16 104 0q22 8 22 38l-10 92q-8 46-18 68H104q-10-22-18-68l-10-92q2-30 22-38z"/>
-        <path d="M80 130q-22 10-26 50l-8 90q-2 30 6 48h14q4-28 6-48l14-80z"/><path d="M220 130q22 10 26 50l8 90q2 30-6 48h-14q-4-28-6-48l-14-80z"/>
-        <path d="M104 316h92q10 34 4 56H100q-6-22 4-56z"/><path d="M101 366h48l-4 104-4 70h-26l-4-70z"/><path d="M151 366h48l-10 104-4 70h-26l-4-70z"/>
-        <ellipse cx="128" cy="552" rx="18" ry="9"/><ellipse cx="172" cy="552" rx="18" ry="9"/>
-      </g>
-      <path class="spine" d="M150 104V318"/>
-      <g id="spots"></g>
-    </svg>
-    <div class="info" aria-live="polite">
-      <h3 id="iT"></h3><p id="iP"></p>
-      <p class="lab">Often caused by</p><ul class="tags" id="iC"></ul>
-      <p class="lab">How we may treat it</p><ul class="tags" id="iX"></ul>
-      <a class="btn n" href="#contact" id="iB">Request an appointment</a>
+<section class="sec bone map" id="map" data-dot="Where it hurts">
+  <div class="wrap bm">
+    <div class="bmh"><p class="ey">Find your care</p><h2>Where does it hurt? <em>Start with the joint.</em></h2><p class="lead">Hover or tap a glowing point on the body to see the conditions we treat and every procedure we offer for that area.</p></div>
+    <div class="bmg">
+      <div class="figc">
+        <div class="figi">
+          <svg class="bodysvg" viewBox="0 0 300 580" aria-hidden="true">
+          <defs><linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3d7fc4" stop-opacity=".55"/><stop offset="1" stop-color="#3d7fc4" stop-opacity=".18"/></linearGradient>
+          <filter id="gl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <g class="body" filter="url(#gl)">
+            <ellipse cx="150" cy="52" rx="29" ry="35"/><path d="M137 84h26l4 24h-34z"/>
+            <path d="M100 112q50-14 100 0q22 8 22 36l-8 92q-6 40-16 64H102q-10-24-16-64l-8-92q0-28 22-36z"/>
+            <path d="M84 120q-20 10-24 48l-8 70q-2 16-4 26l-10 58q-2 16 6 22h12q6-8 8-22l10-60q4-12 6-24l14-82z"/>
+            <path d="M216 120q20 10 24 48l8 70q2 16 4 26l10 58q2 16-6 22h-12q-6-8-8-22l-10-60q-4-12-6-24l-14-82z"/>
+            <path d="M102 300h96q12 30 6 58H96q-6-28 6-58z"/><path d="M98 352h50l-4 110-6 66h-24l-6-66z"/><path d="M152 352h50l-12 110-6 66h-24l-4-66z"/>
+            <path d="M112 528h28l4 22q-4 8-22 8q-14 0-14-10z"/><path d="M160 528h28l4 20q0 10-14 10q-18 0-22-8z"/>
+          </g>
+          <g class="bones"><path d="M150 96V300"/><path d="M110 120q40 10 80 0"/><path d="M118 306q32 22 64 0"/><path d="M123 370V524M177 370V524"/><path d="M86 132L66 220L56 300M214 132L234 220L244 300"/></g>
+          <g class="vert"><rect x="144" y="104" width="12" height="7" rx="2"/><rect x="144" y="116" width="12" height="7" rx="2"/><rect x="144" y="128" width="12" height="7" rx="2"/><rect x="144" y="140" width="12" height="7" rx="2"/><rect x="144" y="152" width="12" height="7" rx="2"/><rect x="144" y="164" width="12" height="7" rx="2"/><rect x="144" y="176" width="12" height="7" rx="2"/><rect x="144" y="188" width="12" height="7" rx="2"/><rect x="144" y="200" width="12" height="7" rx="2"/><rect x="144" y="212" width="12" height="7" rx="2"/><rect x="144" y="224" width="12" height="7" rx="2"/><rect x="144" y="236" width="12" height="7" rx="2"/><rect x="144" y="248" width="12" height="7" rx="2"/><rect x="144" y="260" width="12" height="7" rx="2"/><rect x="144" y="272" width="12" height="7" rx="2"/><rect x="144" y="284" width="12" height="7" rx="2"/></g>
+        </svg>
+          <div id="hots"></div>
+        </div>
+        <p class="hint">Tap a point to explore</p>
+      </div>
+      <div class="bmr">
+        <div class="chips" id="chips" role="tablist" aria-label="Body areas"></div>
+        <div class="panel2" id="bp" role="tabpanel" aria-live="polite"></div>
+      </div>
     </div>
   </div>
   <div class="wrap cidx">
@@ -798,7 +841,7 @@ footer{background:var(--navy);color:rgba(255,255,255,.66);font-size:14.5px}
   <div class="wrap">
     <div class="fcta"><h2>Start with a conversation about your pain.</h2><div class="acts"><a class="btn w" href="#contact">Request an appointment</a><a class="btn ow" href="tel:+15555550142">(555) 555-0142</a></div></div>
     <div class="fcols">
-      <div><a class="logo" href="#hero"><svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M21 8c-3 4-3 8 0 11s3 8 0 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="12" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="21" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="30" r="2.2" fill="#3d7fc4"/></svg><span><b>Advance Pain Care</b></span></a><p>Interventional pain management for the neck, back, joints and nerves. advancepaincare.org</p></div>
+      <div><a class="logo notranslate" translate="no" href="#hero"><svg width="38" height="38" viewBox="0 0 42 42" aria-hidden="true"><circle cx="21" cy="21" r="20" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".5"/><path d="M21 8c-3 4-3 8 0 11s3 8 0 15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="21" cy="12" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="21" r="2.2" fill="#3d7fc4"/><circle cx="21" cy="30" r="2.2" fill="#3d7fc4"/></svg><span><b>Advance Pain Care</b></span></a><p>Interventional pain management for the neck, back, joints and nerves. advancepaincare.org</p></div>
       <div><h4>Explore</h4><ul><li><a href="#about">About</a></li><li><a href="#team">Our team</a></li><li><a href="#stories">Patient stories</a></li><li><a href="#blog">Blog</a></li><li><a href="#contact">Contact</a></li></ul></div>
       <div><h4>Treatments</h4><ul><li><a href="#services">Epidural steroid injections</a></li><li><a href="#services">Radiofrequency ablation</a></li><li><a href="#services">Spinal cord stimulation</a></li><li><a href="#services">Nerve blocks</a></li><li><a href="#services">Joint &amp; PRP injections</a></li></ul></div>
       <div><h4>Visit</h4><ul><li>1200 Example Parkway, Suite 300</li><li>Your City, ST 00000</li><li><a href="tel:+15555550142">(555) 555-0142</a></li><li>Mon–Fri, 8 am–5 pm</li></ul></div>
@@ -845,23 +888,18 @@ const tx=[["inj","Epidural Steroid Injections","Calm inflamed spinal nerves to e
 $("tlist").innerHTML=tx.map(t=>`<article><svg viewBox="0 0 24 24" fill="none" stroke="#9cc3ea" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ico[t[0]]}</svg><h3>${t[1]}</h3><p>${t[2]}</p><a class="more" href="#contact">Learn more</a></article>`).join("");
 
 /* body map */
-const areas=[
- {id:"head",n:"Head",x:150,y:46,t:"Headaches that keep coming back often start in the nerves at the base of the skull or in the neck.",c:["Migraine","Occipital neuralgia","Neck-related headache"],x2:["Occipital nerve block","Botox for migraine","Medication plan"]},
- {id:"neck",n:"Neck",x:150,y:106,t:"Stiffness, pain that shoots into the shoulder or arm, or numb fingers can all start in the neck.",c:["Herniated disc","Facet arthritis","Pinched nerve"],x2:["Cervical epidural","Facet injection","Radiofrequency ablation"]},
- {id:"shoulder",n:"Shoulder",x:210,y:140,t:"It may be the joint, the tendons around it, or a nerve from the neck sending pain down.",c:["Arthritis","Rotator cuff injury","Bursitis"],x2:["Joint injection","Suprascapular nerve block","PRP injection"]},
- {id:"mid",n:"Mid back",x:150,y:190,t:"Pain between the shoulder blades or around the ribs, sometimes after a fall or from bone thinning.",c:["Compression fracture","Muscle strain","Shingles nerve pain"],x2:["Kyphoplasty","Trigger point injection","Intercostal nerve block"]},
- {id:"low",n:"Lower back",x:150,y:272,t:"The most common reason people come to us. Pain can start in a disc, a small facet joint or a nerve root.",c:["Herniated disc","Spinal stenosis","Facet arthritis"],x2:["Epidural steroid injection","Radiofrequency ablation","Spinal cord stimulation"]},
- {id:"hip",n:"Hip & buttock",x:186,y:340,t:"A deep ache on one side of the low back or buttock is often the sacroiliac joint, not the hip.",c:["SI joint pain","Hip arthritis","Piriformis syndrome"],x2:["SI joint injection","Hip injection","Radiofrequency ablation"]},
- {id:"leg",n:"Leg (sciatica)",x:126,y:410,t:"Burning or electric pain down the back of the leg usually means a nerve root is being squeezed.",c:["Sciatica","Disc herniation","Foraminal stenosis"],x2:["Transforaminal epidural","Nerve root block","MILD procedure"]},
- {id:"knee",n:"Knee",x:174,y:472,t:"For knees worn by arthritis there are real options between pain pills and a joint replacement.",c:["Knee arthritis","Meniscus wear","Pain after replacement"],x2:["Genicular nerve ablation","Gel injection","PRP injection"]},
- {id:"feet",n:"Feet & nerves",x:128,y:550,t:"Numbness, tingling or burning in the feet often comes from damaged nerves, as in diabetes.",c:["Peripheral neuropathy","Diabetic nerve pain","CRPS"],x2:["Spinal cord stimulation","Peripheral nerve stimulation","Medication plan"]}
-];
-$("spots").innerHTML=areas.map(a=>`<g class="spot" tabindex="0" role="button" aria-pressed="false" aria-label="${esc(a.n)}" data-id="${a.id}"><circle class="r" cx="${a.x}" cy="${a.y}" r="11"/><circle class="d" cx="${a.x}" cy="${a.y}" r="8"/></g>`).join("");
-const pick=id=>{const a=areas.find(x=>x.id===id);document.querySelectorAll(".spot").forEach(s=>s.setAttribute("aria-pressed",s.dataset.id===id));$("iT").textContent=a.n;$("iP").textContent=a.t;$("iC").innerHTML=a.c.map(c=>`<li>${esc(c)}</li>`).join("");$("iX").innerHTML=a.x2.map(c=>`<li>${esc(c)}</li>`).join("");$("iB").dataset.a=id;};
-document.querySelectorAll(".spot").forEach(s=>{s.addEventListener("click",()=>pick(s.dataset.id));s.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();pick(s.dataset.id)}})});
+const areas=[{"id": "neck", "n": "Neck", "x": 50, "y": 17.5, "t": "Neck care", "d": "Relief for neck pain, stiffness and pain that travels into the shoulder or arm.", "g": [{"h": "Evaluation & nonsurgical care", "l": [["Neck arthritis", "#neck/neck-arthritis"], ["Herniated or bulging disc", "#neck/herniated-or-bulging-disc"], ["Pinched nerve (cervical radiculopathy)", "#neck/pinched-nerve-cervical-radiculopathy"], ["Facet joint pain", "#neck/facet-joint-pain"], ["Whiplash and neck strain", "#neck/whiplash-and-neck-strain"], ["Neck-related headaches", "#neck/neck-related-headaches"], ["Cervical spinal stenosis", "#neck/cervical-spinal-stenosis"], ["Posture and ergonomic guidance", "#neck/posture-and-ergonomic-guidance"], ["Neck physical therapy and home program", "#neck/neck-physical-therapy-and-home-program"]]}, {"h": "Office procedures", "l": [["Cervical epidural steroid injection", "#neck/cervical-epidural-steroid-injection"], ["Cervical facet joint injection", "#neck/cervical-facet-joint-injection"], ["Medial branch block", "#neck/medial-branch-block"], ["Radiofrequency ablation of the neck", "#neck/radiofrequency-ablation-of-the-neck"], ["Trigger point injections", "#neck/trigger-point-injections"], ["Occipital nerve block", "#neck/occipital-nerve-block"]]}, {"h": "Surgical care", "l": [["Anterior cervical discectomy and fusion (ACDF)", "#neck/anterior-cervical-discectomy-and-fusion-acdf"], ["Cervical disc replacement", "#neck/cervical-disc-replacement"], ["Posterior cervical foraminotomy", "#neck/posterior-cervical-foraminotomy"], ["Cervical laminoplasty", "#neck/cervical-laminoplasty"], ["Spinal cord stimulation for chronic neck and arm pain", "#neck/spinal-cord-stimulation-for-chronic-neck-and-arm-pain"]]}]}, {"id": "shoulder", "n": "Shoulder", "x": 33.3, "y": 22.4, "t": "Shoulder care", "d": "Care for the joint, the rotator cuff and pain that comes from the neck.", "g": [{"h": "Evaluation & nonsurgical care", "l": [["Shoulder arthritis", "#shoulder/shoulder-arthritis"], ["Rotator cuff tendinitis and tears", "#shoulder/rotator-cuff-tendinitis-and-tears"], ["Frozen shoulder", "#shoulder/frozen-shoulder"], ["Shoulder bursitis", "#shoulder/shoulder-bursitis"], ["Shoulder impingement", "#shoulder/shoulder-impingement"], ["Biceps tendon pain", "#shoulder/biceps-tendon-pain"], ["AC joint pain", "#shoulder/ac-joint-pain"], ["Shoulder rehabilitation", "#shoulder/shoulder-rehabilitation"]]}, {"h": "Office procedures", "l": [["Ultrasound-guided shoulder joint injection", "#shoulder/ultrasound-guided-shoulder-joint-injection"], ["Subacromial bursa injection", "#shoulder/subacromial-bursa-injection"], ["AC joint injection", "#shoulder/ac-joint-injection"], ["Suprascapular nerve block", "#shoulder/suprascapular-nerve-block"], ["Suprascapular nerve radiofrequency ablation", "#shoulder/suprascapular-nerve-radiofrequency-ablation"], ["PRP injection for tendon pain", "#shoulder/prp-injection-for-tendon-pain"]]}, {"h": "Surgical care", "l": [["Shoulder arthroscopy", "#shoulder/shoulder-arthroscopy"], ["Rotator cuff repair", "#shoulder/rotator-cuff-repair"], ["Biceps tenodesis", "#shoulder/biceps-tenodesis"], ["Capsular release for frozen shoulder", "#shoulder/capsular-release-for-frozen-shoulder"], ["Total shoulder replacement", "#shoulder/total-shoulder-replacement"], ["Reverse shoulder replacement", "#shoulder/reverse-shoulder-replacement"]]}]}, {"id": "elbow", "n": "Elbow", "x": 22.7, "y": 37.4, "t": "Elbow care", "d": "Treatment for tendon pain, nerve irritation and arthritis of the elbow.", "g": [{"h": "Evaluation & nonsurgical care", "l": [["Tennis elbow (lateral epicondylitis)", "#elbow/tennis-elbow-lateral-epicondylitis"], ["Golfer's elbow (medial epicondylitis)", "#elbow/golfer-s-elbow-medial-epicondylitis"], ["Cubital tunnel syndrome", "#elbow/cubital-tunnel-syndrome"], ["Elbow bursitis", "#elbow/elbow-bursitis"], ["Elbow arthritis", "#elbow/elbow-arthritis"], ["Bracing and activity modification", "#elbow/bracing-and-activity-modification"]]}, {"h": "Office procedures", "l": [["Ultrasound-guided elbow injection", "#elbow/ultrasound-guided-elbow-injection"], ["PRP injection for tendon pain", "#elbow/prp-injection-for-tendon-pain"], ["Elbow bursa aspiration", "#elbow/elbow-bursa-aspiration"], ["Ulnar nerve block", "#elbow/ulnar-nerve-block"]]}, {"h": "Surgical care", "l": [["Tennis elbow release", "#elbow/tennis-elbow-release"], ["Cubital tunnel release", "#elbow/cubital-tunnel-release"], ["Ulnar nerve transposition", "#elbow/ulnar-nerve-transposition"], ["Elbow arthroscopy", "#elbow/elbow-arthroscopy"], ["Loose body removal", "#elbow/loose-body-removal"]]}]}, {"id": "back", "n": "Back & Spine", "x": 50, "y": 45, "t": "Back & spine care", "d": "The most common reason patients see us: pain from discs, joints and nerves of the spine.", "g": [{"h": "Evaluation & nonsurgical care", "l": [["Lower back pain", "#back/lower-back-pain"], ["Herniated or bulging disc", "#back/herniated-or-bulging-disc"], ["Sciatica", "#back/sciatica"], ["Lumbar spinal stenosis", "#back/lumbar-spinal-stenosis"], ["Facet joint arthritis", "#back/facet-joint-arthritis"], ["Degenerative disc disease", "#back/degenerative-disc-disease"], ["Compression fractures", "#back/compression-fractures"], ["Failed back surgery syndrome", "#back/failed-back-surgery-syndrome"], ["Core strengthening and physical therapy", "#back/core-strengthening-and-physical-therapy"]]}, {"h": "Office procedures", "l": [["Lumbar epidural steroid injection", "#back/lumbar-epidural-steroid-injection"], ["Transforaminal epidural injection", "#back/transforaminal-epidural-injection"], ["Lumbar facet joint injection", "#back/lumbar-facet-joint-injection"], ["Medial branch block", "#back/medial-branch-block"], ["Radiofrequency ablation", "#back/radiofrequency-ablation"], ["Sacroiliac (SI) joint injection", "#back/sacroiliac-si-joint-injection"], ["Discography", "#back/discography"], ["Trigger point injections", "#back/trigger-point-injections"]]}, {"h": "Surgical care", "l": [["Spinal cord stimulator trial and implant", "#back/spinal-cord-stimulator-trial-and-implant"], ["Kyphoplasty and vertebroplasty", "#back/kyphoplasty-and-vertebroplasty"], ["MILD® procedure for stenosis", "#back/mild-procedure-for-stenosis"], ["Minimally invasive SI joint fusion", "#back/minimally-invasive-si-joint-fusion"], ["Interspinous spacer", "#back/interspinous-spacer"], ["Basivertebral nerve ablation", "#back/basivertebral-nerve-ablation"], ["Microdiscectomy", "#back/microdiscectomy"]]}]}, {"id": "wrist", "n": "Wrist & Hand", "x": 18.7, "y": 52, "t": "Wrist & hand care", "d": "Care for numbness, tendon pain and arthritis in the wrist and fingers.", "g": [{"h": "Evaluation & nonsurgical care", "l": [["Carpal tunnel syndrome", "#wrist/carpal-tunnel-syndrome"], ["Trigger finger", "#wrist/trigger-finger"], ["De Quervain's tendinitis", "#wrist/de-quervain-s-tendinitis"], ["Wrist and thumb arthritis", "#wrist/wrist-and-thumb-arthritis"], ["Ganglion cysts", "#wrist/ganglion-cysts"], ["Hand therapy and splinting", "#wrist/hand-therapy-and-splinting"]]}, {"h": "Office procedures", "l": [["Carpal tunnel injection", "#wrist/carpal-tunnel-injection"], ["Trigger finger injection", "#wrist/trigger-finger-injection"], ["De Quervain's injection", "#wrist/de-quervain-s-injection"], ["Thumb (CMC) joint injection", "#wrist/thumb-cmc-joint-injection"], ["Ganglion cyst aspiration", "#wrist/ganglion-cyst-aspiration"]]}, {"h": "Surgical care", "l": [["Carpal tunnel release", "#wrist/carpal-tunnel-release"], ["Trigger finger release", "#wrist/trigger-finger-release"], ["De Quervain's release", "#wrist/de-quervain-s-release"], ["Ganglion cyst removal", "#wrist/ganglion-cyst-removal"], ["Thumb arthritis surgery", "#wrist/thumb-arthritis-surgery"]]}]}, {"id": "hip", "n": "Hip", "x": 40.7, "y": 57, "t": "Hip care", "d": "Care for hip and outer-hip pain, from the first exam through surgery when it's needed.", "g": [{"h": "Evaluation & nonsurgical care", "l": [["Hip arthritis", "#hip/hip-arthritis"], ["Outer hip pain and trochanteric bursitis", "#hip/outer-hip-pain-and-trochanteric-bursitis"], ["Gluteal tendon injuries", "#hip/gluteal-tendon-injuries"], ["Hip labral tears", "#hip/hip-labral-tears"], ["Hip impingement (FAI)", "#hip/hip-impingement-fai"], ["Snapping hip", "#hip/snapping-hip"], ["Hip flexor and groin strains", "#hip/hip-flexor-and-groin-strains"], ["Proximal hamstring injuries", "#hip/proximal-hamstring-injuries"], ["Hip stress fracture evaluation", "#hip/hip-stress-fracture-evaluation"], ["Hip rehabilitation and activity modification", "#hip/hip-rehabilitation-and-activity-modification"], ["Hip replacement second opinions", "#hip/hip-replacement-second-opinions"]]}, {"h": "Office procedures", "l": [["Ultrasound-guided hip joint injection", "#hip/ultrasound-guided-hip-joint-injection"], ["Diagnostic anesthetic hip injection", "#hip/diagnostic-anesthetic-hip-injection"], ["Trochanteric bursa injection", "#hip/trochanteric-bursa-injection"], ["Iliopsoas bursa injection", "#hip/iliopsoas-bursa-injection"], ["Image-guided hip aspiration", "#hip/image-guided-hip-aspiration"]]}, {"h": "Surgical care", "l": [["Hip arthroscopy", "#hip/hip-arthroscopy"], ["Hip labral repair", "#hip/hip-labral-repair"], ["Hip labral reconstruction", "#hip/hip-labral-reconstruction"], ["Bone reshaping for hip impingement", "#hip/bone-reshaping-for-hip-impingement"], ["Loose body removal", "#hip/loose-body-removal"], ["Gluteus medius or minimus tendon repair", "#hip/gluteus-medius-or-minimus-tendon-repair"], ["Endoscopic bursectomy", "#hip/endoscopic-bursectomy"], ["Proximal hamstring tendon repair", "#hip/proximal-hamstring-tendon-repair"], ["Hip fracture fixation", "#hip/hip-fracture-fixation"], ["Partial hip replacement for fracture", "#hip/partial-hip-replacement-for-fracture"], ["Total hip replacement", "#hip/total-hip-replacement"], ["Revision hip replacement", "#hip/revision-hip-replacement"]]}]}, {"id": "knee", "n": "Knee", "x": 42.7, "y": 75.9, "t": "Knee care", "d": "Options for knee pain between pain pills and a joint replacement, and beyond.", "g": [{"h": "Evaluation & nonsurgical care", "l": [["Knee arthritis", "#knee/knee-arthritis"], ["Meniscus tears", "#knee/meniscus-tears"], ["Ligament injuries", "#knee/ligament-injuries"], ["Kneecap pain", "#knee/kneecap-pain"], ["Baker's cysts", "#knee/baker-s-cysts"], ["Pain after knee replacement", "#knee/pain-after-knee-replacement"], ["Knee bracing and physical therapy", "#knee/knee-bracing-and-physical-therapy"]]}, {"h": "Office procedures", "l": [["Cortisone knee injection", "#knee/cortisone-knee-injection"], ["Hyaluronic acid (gel) injection", "#knee/hyaluronic-acid-gel-injection"], ["PRP injection", "#knee/prp-injection"], ["Ultrasound-guided knee injection", "#knee/ultrasound-guided-knee-injection"], ["Knee aspiration for swelling", "#knee/knee-aspiration-for-swelling"], ["Genicular nerve block", "#knee/genicular-nerve-block"], ["Genicular nerve radiofrequency ablation", "#knee/genicular-nerve-radiofrequency-ablation"]]}, {"h": "Surgical care", "l": [["Knee arthroscopy", "#knee/knee-arthroscopy"], ["Meniscus repair", "#knee/meniscus-repair"], ["ACL reconstruction", "#knee/acl-reconstruction"], ["Partial knee replacement", "#knee/partial-knee-replacement"], ["Total knee replacement", "#knee/total-knee-replacement"], ["Revision knee replacement", "#knee/revision-knee-replacement"]]}]}, {"id": "ankle", "n": "Ankle", "x": 43.3, "y": 91, "t": "Ankle care", "d": "Care for sprains, tendon problems and arthritis of the ankle.", "g": [{"h": "Evaluation & nonsurgical care", "l": [["Ankle sprains and instability", "#ankle/ankle-sprains-and-instability"], ["Achilles tendinitis", "#ankle/achilles-tendinitis"], ["Ankle arthritis", "#ankle/ankle-arthritis"], ["Peroneal tendon pain", "#ankle/peroneal-tendon-pain"], ["Tarsal tunnel syndrome", "#ankle/tarsal-tunnel-syndrome"], ["Bracing and rehabilitation", "#ankle/bracing-and-rehabilitation"]]}, {"h": "Office procedures", "l": [["Ultrasound-guided ankle joint injection", "#ankle/ultrasound-guided-ankle-joint-injection"], ["Tendon sheath injection", "#ankle/tendon-sheath-injection"], ["PRP injection for Achilles pain", "#ankle/prp-injection-for-achilles-pain"], ["Tarsal tunnel nerve block", "#ankle/tarsal-tunnel-nerve-block"]]}, {"h": "Surgical care", "l": [["Ankle arthroscopy", "#ankle/ankle-arthroscopy"], ["Lateral ligament reconstruction", "#ankle/lateral-ligament-reconstruction"], ["Achilles tendon repair", "#ankle/achilles-tendon-repair"], ["Ankle fusion", "#ankle/ankle-fusion"], ["Total ankle replacement", "#ankle/total-ankle-replacement"]]}]}, {"id": "foot", "n": "Foot", "x": 56.7, "y": 95.5, "t": "Foot care", "d": "Treatment for heel pain, nerve pain and arthritis of the foot.", "g": [{"h": "Evaluation & nonsurgical care", "l": [["Plantar fasciitis and heel pain", "#foot/plantar-fasciitis-and-heel-pain"], ["Peripheral neuropathy", "#foot/peripheral-neuropathy"], ["Diabetic nerve pain", "#foot/diabetic-nerve-pain"], ["Morton's neuroma", "#foot/morton-s-neuroma"], ["Foot arthritis", "#foot/foot-arthritis"], ["Custom orthotics and footwear advice", "#foot/custom-orthotics-and-footwear-advice"]]}, {"h": "Office procedures", "l": [["Plantar fascia injection", "#foot/plantar-fascia-injection"], ["Morton's neuroma injection", "#foot/morton-s-neuroma-injection"], ["PRP injection", "#foot/prp-injection"], ["Peripheral nerve block", "#foot/peripheral-nerve-block"], ["Peripheral nerve stimulation trial", "#foot/peripheral-nerve-stimulation-trial"]]}, {"h": "Surgical care", "l": [["Plantar fascia release", "#foot/plantar-fascia-release"], ["Morton's neuroma removal", "#foot/morton-s-neuroma-removal"], ["Bunion correction", "#foot/bunion-correction"], ["Midfoot fusion", "#foot/midfoot-fusion"], ["Peripheral nerve stimulator implant", "#foot/peripheral-nerve-stimulator-implant"]]}]}];
+$("hots").innerHTML=areas.map(a=>`<button type="button" class="hot" role="tab" aria-selected="false" data-id="${a.id}" style="left:${a.x}%;top:${a.y}%" aria-label="${esc(a.n)}"><i></i><b>${esc(a.n)}</b></button>`).join("");
+$("chips").innerHTML=areas.map(a=>`<button type="button" role="tab" aria-selected="false" data-id="${a.id}">${esc(a.n)}</button>`).join("");
+const pick=id=>{const a=areas.find(x=>x.id===id);
+ document.querySelectorAll(".hot,#chips button").forEach(b=>b.setAttribute("aria-selected",b.dataset.id===id));
+ $("bp").innerHTML=`<p class="ey">Treatments we offer</p><h3>${esc(a.t)}</h3><p>${esc(a.d)}</p>`+a.g.map(g=>`<div class="grp"><h4>${esc(g.h)} <span>(${g.l.length})</span></h4><ul>${g.l.map(l=>`<li><a href="${esc(l[1])}">${esc(l[0])}</a></li>`).join("")}</ul></div>`).join("")+`<div class="pact"><a class="btn n" href="#contact" data-a="${a.id}" id="iB">Book a ${esc(a.n.toLowerCase())} visit</a><a class="btn o" href="tel:+15555550142">(555) 555-0142</a></div>`;
+ $("iB").addEventListener("click",()=>{$("fArea").value=a.id});};
+document.querySelectorAll(".hot,#chips button").forEach(b=>{b.addEventListener("click",()=>pick(b.dataset.id));if(b.classList.contains("hot"))b.addEventListener("mouseenter",()=>{if(matchMedia("(hover:hover)").matches)pick(b.dataset.id)})});
+$("chips").addEventListener("keydown",e=>{const bs=[...$("chips").children],i=bs.indexOf(document.activeElement);if(i<0)return;let j=e.key==="ArrowRight"?i+1:e.key==="ArrowLeft"?i-1:-1;if(j<0&&e.key!=="ArrowLeft")return;j=(j+bs.length)%bs.length;bs[j].focus();pick(bs[j].dataset.id)});
 $("fArea").innerHTML=areas.map(a=>`<option value="${a.id}">${esc(a.n)}</option>`).join("")+`<option value="other">Somewhere else</option>`;
-$("iB").addEventListener("click",()=>{$("fArea").value=$("iB").dataset.a});
-pick("low");
+document.addEventListener("click",e=>{const l=e.target.closest(".grp a");if(l)e.preventDefault()});
+pick("hip");
 
 /* slots (local dates) */
 const days=[];const d=new Date();d.setHours(12,0,0,0);
@@ -876,6 +914,22 @@ drawT();
 $("days").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;di=+b.dataset.i;$("days").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));drawT()});
 $("times").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ti=+b.dataset.i;drawT()});
 $("slotGo").addEventListener("click",()=>{$("fTime").value=fmt(days[di])+", "+pool[di%3][ti]});
+
+/* language (Google Translate) */
+const LN={en:"EN",es:"ES",ru:"RU"};
+let curL="en";try{curL=localStorage.getItem("apc-lang")||"en"}catch(e){}
+const setCk=v=>{document.cookie="googtrans="+v+";path=/";const h=location.hostname;if(h.includes("."))document.cookie="googtrans="+v+";path=/;domain=."+h};
+$("langL").textContent=LN[curL]||"EN";
+document.querySelectorAll("#langM button").forEach(b=>b.setAttribute("aria-current",b.dataset.l===curL));
+$("langB").addEventListener("click",e=>{e.stopPropagation();const o=$("langB").parentElement.classList.toggle("open");$("langB").setAttribute("aria-expanded",o)});
+document.addEventListener("click",()=>{$("langB").parentElement.classList.remove("open");$("langB").setAttribute("aria-expanded","false")});
+$("langM").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const l=b.dataset.l;
+ try{localStorage.setItem("apc-lang",l)}catch(e){}
+ if(l==="en"){setCk("/en/en");document.cookie="googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 GMT"}else setCk("/en/"+l);
+ location.reload()});
+if(curL!=="en"){setCk("/en/"+curL);const g=document.createElement("div");g.id="gte";document.body.appendChild(g);
+ window.gtInit=()=>{new google.translate.TranslateElement({pageLanguage:"en",includedLanguages:"es,ru",autoDisplay:false},"gte");let n=0;const t=setInterval(()=>{const c=document.querySelector(".goog-te-combo");if(c&&c.options.length>1){clearInterval(t);if(c.value!==curL){c.value=curL;c.dispatchEvent(new Event("change"))}}else if(++n>60)clearInterval(t)},150)};
+ const sc=document.createElement("script");sc.src="https://translate.google.com/translate_a/element.js?cb=gtInit";sc.onerror=()=>{$("langL").textContent="EN"};document.body.appendChild(sc)}
 
 /* faq */
 const qa=[["Do I need a referral?","Most plans do not need one. If yours does, we'll request it from your primary doctor before your visit."],["Do the injections hurt?","We numb the skin first. Most people feel pressure and a brief sting, and the procedure takes 15 to 30 minutes."],["Will you just prescribe opioids?","No. We focus on treating the cause with procedures, therapy and non-opioid medicine. Opioids are used rarely, if at all."],["Can I drive home after a procedure?","After most injections, yes. If you receive sedation, please bring someone to drive you home."],["How soon will I feel better?","Some patients feel relief the same day; for others it builds over one to two weeks. We follow up to check."],["Is spinal cord stimulation permanent?","You try it first for about a week with a temporary lead. Only if it clearly helps do we discuss a long-term implant."]];
